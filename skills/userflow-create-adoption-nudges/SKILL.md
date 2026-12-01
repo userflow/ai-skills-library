@@ -189,8 +189,12 @@ The nudge's "Show me how" button always starts a walkthrough. Pick it in this or
    Name it `How to | <Feature>: <task>`, no auto-start. Theme: reuse the theme of a published flow
    on the same screens, otherwise `list_themes` and ask.
    **No help article?** Offer two options: switch to the next-ranked pick that already has a
-   walkthrough (ask for a yes on the new pick), or draft a skeleton (intro modal, one bubble step per action the user describes, goal
-   step) for them to finish in the Builder. Don't invent steps.
+   walkthrough (ask for a yes on the new pick), or draft a skeleton from the steps the user describes
+   (intro modal, one tooltip per click on the label they give, goal step) for them to finish in the
+   Builder. Don't invent steps.
+   Click steps are tooltips that move on when the element is clicked, never bubbles with only a Next
+   button. A step whose element can't be targeted becomes a `[Point in Builder]` bubble (see
+   `references/flow-building.md` → Step layout).
 
 ## Step 5: Draft the nudge
 
@@ -281,6 +285,8 @@ Verify each draft with `get_flow_details` (`include_steps: true`):
 Then report, per pick: why it was picked (numbers), Builder links for the nudge and walkthrough
 (`builder_url` from `create_flow`, or the link from "Builder links" above), the
 funnel chart link, labels applied, and a checklist:
+- Change each `[Point in Builder]` bubble into a tooltip on its element and remove its temporary
+  Next button
 - Preview the walkthrough in the Builder and fix any tooltip that doesn't land
 - Publish the walkthrough **before or together with** the nudge, or the button starts nothing
 - Publish the nudge

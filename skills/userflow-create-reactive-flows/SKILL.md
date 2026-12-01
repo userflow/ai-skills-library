@@ -247,8 +247,10 @@ selector rules and JSON shapes. In short:
   characters, the user's own words. The internal `name` is for the team.
 - If the topic is plan- or role-gated, say so in the intro step (for example "You'll need admin
   access").
-- Use only selectors you've seen in an existing flow or the exact visible button text. Never invent
-  CSS. If nothing reliable exists, use a bubble step and list it for the user to point in the Builder.
+- Use only selectors you've seen in an existing flow or the exact visible button text; when the
+  source doesn't name a label, ask the user for it. Never invent CSS. Click steps are tooltips that
+  move on when the element is clicked, never bubbles with only a Next button. If nothing reliable
+  exists, use a `[Point in Builder]` bubble (see `references/flow-building.md` → Step layout).
 - **Never publish.**
 
 Then verify with `get_flow_details` (`env_id`, `include_steps: true`, `include_content: false`): every step,
@@ -280,7 +282,8 @@ emails to a segment'." The MCP can't set this field, so give it as text to paste
 
 Checklist:
 - Preview it in the Builder; re-select any tooltip that doesn't land, especially text-matched ones
-- Point bubble steps at an element if you'd like them anchored
+- Change each `[Point in Builder]` bubble into a tooltip on its element and remove its temporary
+  Next button
 - Check the public title and plan/role note, then publish
 - After publishing: add the flow to the Adoption Agent's sources (Adoption Agent → Sources → Flows),
   paste the Flow purpose into its "Flow purpose" field, then publish the agent: a new source isn't
