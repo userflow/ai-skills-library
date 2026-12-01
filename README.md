@@ -87,6 +87,7 @@ Apps that install skills from a file, like claude.ai and Claude Desktop, need on
 | userflow-announcement-creator | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-announcement-creator.zip) |
 | userflow-banner-creator | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-banner-creator.zip) |
 | userflow-create-adoption-nudges | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-create-adoption-nudges.zip) |
+| userflow-create-feature-launch | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-create-feature-launch.zip) |
 | userflow-create-reactive-flows | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-create-reactive-flows.zip) |
 | userflow-flow-compare | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-flow-compare.zip) |
 | userflow-flow-review | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-flow-review.zip) |
