@@ -52,10 +52,23 @@ Read this before the first `create_flow` call. For the full schema, `read_resour
 2. **One tooltip per click** – `tooltip` pointed at the element being clicked. Short copy:
    "Click **Export** to …" (bold the UI label). Set `tooltip_placement` (`below`, `above`, `left`,
    `right`; never `top`/`bottom`) so it doesn't cover the element.
-3. **Choices or typing with no single button** – `bubble` with the instruction and a primary "Next"
-   button → `go_to_step`.
+3. **Choices or typing** – a `tooltip` on the input that moves on when the user clicks the button
+   that submits it (a trigger, see section 3). Use a `bubble` with a "Next" button only when there is
+   genuinely nothing to click.
 4. **Done** – `modal`, `is_goal: true`. `heading2` saying what's done, one line on what to do with it,
    and the most common gotcha from support threads. Primary button "Finish" → `close_flow`.
+
+**No Next-only bubbles for clicks.** A bubble with a "Next" button lets people click through without
+doing the task, so the walkthrough teaches nothing and its completion rate means nothing. The
+Builder also warns about it. If a step's element can't be targeted (section 4), make it a bubble
+named `[Point in Builder] <step>` and list it in the hand-off to change into a tooltip. Give
+that bubble a "Next" button with a `go_to_step` to the following step: it's the only temporary
+exception to the rule above, and without it the steps after it are unreachable and the save is
+rejected.
+
+**New tab or another site.** A flow stays in the tab it started in. If a click opens a new tab or
+another site, that click's step is the last real step: send it to the Done step, and write Done as
+something the user reads when they come back. Never add steps for what happens in the other tab.
 
 Every step needs a fresh UUID as `cross_version_id`, and every step after the first must be reachable
 from an earlier step. Content is `rich2` with `paragraph` and `heading2` blocks (never `p`, never
@@ -90,9 +103,10 @@ with a **manual** selector: `css`, visible `text`, or both. In order of preferen
    From `textGroups`, the CSS is unique only together with the text, so always send both `css` and
    the step's visible `text`.
 2. **Visible text** for a button or menu item whose label is unique on the screen:
-   `{"type": "manual", "text": "Export"}`.
-3. **Otherwise a bubble step** with the instruction and a "Next" button. List it for the user to
-   point in the Builder.
+   `{"type": "manual", "text": "Export"}`. Take labels from the help article or support answer; when
+   neither names one, ask the user for the exact label before drafting.
+3. **Otherwise a `[Point in Builder]` bubble** (see section 2). A tooltip with no selector is
+   rejected (`interactive_selector_required`), so it can't be created now and pointed later.
 
 Never invent a class name or test id. Never send `type: "auto"`, `auto_data` or screenshot fields;
 they're rejected. Keep track of which method each step used, because the hand-off checklist depends

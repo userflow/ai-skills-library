@@ -30,6 +30,7 @@
         "userflow-announcement-creator",
         "userflow-banner-creator",
         "userflow-create-adoption-nudges",
+        "userflow-create-feature-launch",
         "userflow-create-reactive-flows",
         "userflow-segment-creator"
       ]

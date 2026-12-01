@@ -47,6 +47,7 @@ Create content in your Userflow account after you confirm.
 | [userflow-announcement-creator](skills/userflow-announcement-creator/SKILL.md) | Drafts an in-app announcement from a summary, doc or ticket. |
 | [userflow-banner-creator](skills/userflow-banner-creator/SKILL.md) | Drafts an in-app banner from a summary, doc or ticket. |
 | [userflow-create-adoption-nudges](skills/userflow-create-adoption-nudges/SKILL.md) | Finds under-used features and drafts unpublished nudges, walkthroughs and funnel charts. |
+| [userflow-create-feature-launch](skills/userflow-create-feature-launch/SKILL.md) | Drafts the in-app launch of a new feature: announcement, walkthrough, reminder and funnel chart, plus a check of live content. |
 | [userflow-create-reactive-flows](skills/userflow-create-reactive-flows/SKILL.md) | Turns repeated questions into unpublished link-started walkthroughs. |
 | [userflow-segment-creator](skills/userflow-segment-creator/SKILL.md) | Builds a segment from a plain-language audience description. |
 
@@ -86,6 +87,7 @@ Apps that install skills from a file, like claude.ai and Claude Desktop, need on
 | userflow-announcement-creator | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-announcement-creator.zip) |
 | userflow-banner-creator | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-banner-creator.zip) |
 | userflow-create-adoption-nudges | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-create-adoption-nudges.zip) |
+| userflow-create-feature-launch | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-create-feature-launch.zip) |
 | userflow-create-reactive-flows | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-create-reactive-flows.zip) |
 | userflow-flow-compare | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-flow-compare.zip) |
 | userflow-flow-review | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-flow-review.zip) |
