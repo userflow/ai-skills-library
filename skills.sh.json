@@ -32,6 +32,7 @@
         "userflow-create-adoption-nudges",
         "userflow-create-feature-launch",
         "userflow-create-reactive-flows",
+        "userflow-onboarding-builder",
         "userflow-segment-creator"
       ]
     },
@@ -40,6 +41,7 @@
       "description": "Audit your Userflow account, show a plan, and write only what you approve.",
       "skills": [
         "userflow-knowledge-loop",
+        "userflow-onboarding-analyzer",
         "userflow-optimize-autostart",
         "userflow-optimize-labels"
       ]
