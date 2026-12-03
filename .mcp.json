@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "userflow": {
+      "type": "http",
+      "url": "https://api.userflow.com/mcp"
+    }
+  }
+}

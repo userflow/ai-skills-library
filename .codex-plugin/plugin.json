@@ -1,6 +1,6 @@
 {
   "name": "userflow",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Userflow skills for AI agents: install and verify Userflow.js, report on flows, NPS and Adoption Agent data, and build announcements, banners, segments and flows in your Userflow account.",
   "author": {
     "name": "Userflow",
@@ -20,10 +20,11 @@
     "mcp"
   ],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Userflow",
     "shortDescription": "Install Userflow and work with your Userflow data",
-    "longDescription": "Install and verify Userflow.js or the React Native SDK in your codebase, report on flows, NPS comments and Adoption Agent conversations, and draft announcements, banners, segments and flows in your Userflow account. Account skills use the Userflow MCP, which you connect separately.",
+    "longDescription": "Install and verify Userflow.js or the React Native SDK in your codebase, report on flows, NPS comments and Adoption Agent conversations, and draft announcements, banners, segments and flows in your Userflow account. Includes the Userflow MCP, which account skills use to read and update your Userflow account with your own login.",
     "developerName": "Userflow",
     "category": "Productivity",
     "capabilities": [
