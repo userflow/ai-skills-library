@@ -64,7 +64,7 @@ JUNK_RE = re.compile(r"(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini|__MACOSX)(/|$)")
 # Files whose change reaches installed users and so needs a version bump.
 SHIPPED_PATHS = ("skills/", "assets/", ".claude-plugin/", ".codex-plugin/", ".cursor-plugin/",
                  ".antigravity-plugin/", ".agents/", "plugin.json", "gemini-extension.json",
-                 "GEMINI.md")
+                 "GEMINI.md", ".mcp.json")
 
 errors: list[str] = []
 

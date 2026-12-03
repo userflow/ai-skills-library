@@ -65,13 +65,28 @@ Read your Userflow account and any connected tools, show a plan, and write only 
 
 ## Connect the Userflow MCP
 
-The skills don't bundle the Userflow MCP, so connect it once in your AI tool. Use the same server URL everywhere:
+The plugin for Claude Code, Cursor and Codex includes the Userflow MCP, so it's added when you install the plugin. You sign in with your Userflow login the first time a skill uses it.
+
+Everywhere else (skill zips, skills.sh, manual copies, VS Code and GitHub Copilot, Gemini CLI, Antigravity), connect it once in your AI tool. Use the same server URL everywhere:
 
 ```bash
 https://api.userflow.com/mcp
 ```
 
+If you've already connected Userflow in your AI tool, you can keep that connection and turn off the plugin's copy so you don't see the same tools twice.
+
 Everyone signs in with their own Userflow login, so the MCP can only see and do what that person's Userflow role allows. Full steps and troubleshooting are in the [Userflow MCP guide](https://help.userflow.com/docs/mcp).
+
+## What these skills connect to
+
+The skills contain no hooks, no scripts and no tracking. They reach:
+
+- **The Userflow MCP** (`https://api.userflow.com/mcp`) to read your Userflow account. Changes are made only after you approve them, and new content is left unpublished.
+- **Tools you've connected to your agent**, such as your help center, support inbox, team chat or task tracker. Articles are published, approval requests sent and tasks created only after you say yes.
+- **Public pages**: Userflow docs, the React Native SDK docs on `unpkg.com`, and any website you point a skill to. The installation skills also install Userflow packages from npm.
+- **Google Fonts and cdnjs**, which two HTML reports load a font and Chart.js from when you open them. No report data is sent.
+
+Use of the Userflow MCP is covered by the [Userflow Privacy Policy](https://www.userflow.com/policies/privacy) and [Terms](https://www.userflow.com/policies/terms).
 
 ## Install
 
