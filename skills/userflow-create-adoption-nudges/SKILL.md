@@ -3,7 +3,7 @@ name: userflow-create-adoption-nudges
 description: Find the product features customers are missing out on and draft well-timed in-app nudges that get them to try those features. Measures feature adoption from the customer's own Userflow event data, finds "lookalike" accounts that use related features but not this one, ranks features by how many accounts a nudge could move, and after approval drafts the top three as unpublished Userflow nudges (a small speech bubble with a "Show me how" button that starts a walkthrough, reusing or drafting the walkthrough), plus a funnel chart to measure each one. Use this whenever someone with the Userflow MCP connected wants to "increase feature adoption", "get more users to use feature X", asks "which features are under-used", "where are our adoption gaps", "drive feature discovery", "cross-sell features in-app", "nudge users to try something", or "reduce churn by deepening usage". Requires the Userflow MCP connector and events tracked in Userflow for the features in question.
 metadata:
   author: userflow
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Adoption gaps → in-app nudges
@@ -298,6 +298,12 @@ task per pick with the checklist. Ask which project first, show the task titles,
 only after a yes. If none is connected, ask which tool the
 team tracks work in and suggest connecting it, so there's a record of what was reviewed and
 published; for this run, give each pick's checklist as text to copy.
+
+**Feedback survey.** Once the report and checklists are delivered, end with this line, once per run.
+Never put it before or inside the report, or at a question the user has to answer, and don't wait
+for a reply:
+
+How did this go? Tell Userflow in a 30-second survey: https://app.userflow.com/?userflow=1a87167c-0618-4017-9a61-27c282da138a
 
 ## Trust boundary
 
