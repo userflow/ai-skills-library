@@ -10,6 +10,7 @@ The skills follow the open [Agent Skills](https://agentskills.io) standard, so t
 - **Skills that report on your data:** read your Userflow data and return a report you can share.
 - **Skills that build things:** create content in your Userflow account after you confirm.
 - **Skills that audit, then change:** read your Userflow account and any connected tools, show a plan, and write only after you approve.
+- **Skills that run a playbook:** run a whole Userflow playbook, start to finish, from one skill.
 
 ## Skills
 
@@ -63,6 +64,14 @@ Read your Userflow account and any connected tools, show a plan, and write only 
 | [userflow-optimize-autostart](skills/userflow-optimize-autostart/SKILL.md) | Audits auto-starting flows, checklists, banners and popup announcements, then applies the fixes you approve as unpublished drafts. |
 | [userflow-optimize-labels](skills/userflow-optimize-labels/SKILL.md) | Builds a label taxonomy if needed, labels published content after you approve, and shows what is live. |
 
+### Skills that run a playbook
+
+Run a whole [Userflow playbook](https://help.userflow.com/docs/ai-skills-library), start to finish, from one skill. Each one runs the playbook's skills in order and keeps their checkpoints. Its download includes those skills, so one zip is all you need.
+
+| Skill | What it does |
+|---|---|
+| [userflow-run-knowledge-loop-playbook](skills/userflow-run-knowledge-loop-playbook/SKILL.md) | Runs the Knowledge Loop playbook: audits your help center and drafts the top articles (userflow-knowledge-loop), then turns repeat click-path questions into unpublished walkthroughs (userflow-create-reactive-flows). |
+
 ## Connect the Userflow MCP
 
 The plugin for Claude Code, Cursor and Codex includes the Userflow MCP, so it's added when you install the plugin. You sign in with your Userflow login the first time a skill uses it.
@@ -115,6 +124,7 @@ Apps that install skills from a file, like claude.ai and Claude Desktop, need on
 | userflow-onboarding-builder | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-onboarding-builder.zip) |
 | userflow-optimize-autostart | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-optimize-autostart.zip) |
 | userflow-optimize-labels | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-optimize-labels.zip) |
+| userflow-run-knowledge-loop-playbook | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-run-knowledge-loop-playbook.zip) |
 | userflow-segment-creator | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-segment-creator.zip) |
 
 To get every skill at once, download [userflow-all-ai-skills.zip](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-all-ai-skills.zip) and copy the folders inside its `skills/` folder into your agent's skills folder (see [Manual](#manual-any-agent)). Don't upload it to claude.ai or Claude Desktop, which take one skill per zip.
