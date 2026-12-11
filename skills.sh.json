@@ -52,7 +52,8 @@
       "skills": [
         "userflow-run-knowledge-loop-playbook",
         "userflow-run-experience-health-check-playbook",
-        "userflow-run-feature-launch-playbook"
+        "userflow-run-feature-launch-playbook",
+        "userflow-run-plg-onboarding-playbook"
       ]
     }
   ]

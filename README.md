@@ -73,6 +73,7 @@ Run a whole [Userflow playbook](https://help.userflow.com/docs/ai-skills-library
 | [userflow-run-knowledge-loop-playbook](skills/userflow-run-knowledge-loop-playbook/SKILL.md) | Runs the Knowledge Loop playbook: audits your help center and drafts the top articles (userflow-knowledge-loop), then turns repeat click-path questions into unpublished walkthroughs (userflow-create-reactive-flows). |
 | [userflow-run-experience-health-check-playbook](skills/userflow-run-experience-health-check-playbook/SKILL.md) | Runs the Experience Health Check playbook: labels what's live (userflow-optimize-labels), fixes what starts on its own (userflow-optimize-autostart), then checks live flows for problems (userflow-flow-review). |
 | [userflow-run-feature-launch-playbook](skills/userflow-run-feature-launch-playbook/SKILL.md) | Runs the Feature Launch playbook: drafts the in-app launch of a new feature (userflow-create-feature-launch), then checks the drafted flows before anyone publishes them (userflow-flow-review). |
+| [userflow-run-plg-onboarding-playbook](skills/userflow-run-plg-onboarding-playbook/SKILL.md) | Runs the PLG Onboarding playbook: defines the first win and the shortest path to it (userflow-onboarding-analyzer), then drafts the onboarding that gets new users there (userflow-onboarding-builder). |
 
 ## Connect the Userflow MCP
 
@@ -129,6 +130,7 @@ Apps that install skills from a file, like claude.ai and Claude Desktop, need on
 | userflow-run-knowledge-loop-playbook | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-run-knowledge-loop-playbook.zip) |
 | userflow-run-experience-health-check-playbook | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-run-experience-health-check-playbook.zip) |
 | userflow-run-feature-launch-playbook | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-run-feature-launch-playbook.zip) |
+| userflow-run-plg-onboarding-playbook | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-run-plg-onboarding-playbook.zip) |
 | userflow-segment-creator | [Download](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-segment-creator.zip) |
 
 To get every skill at once, download [userflow-all-ai-skills.zip](https://github.com/userflow/ai-skills-library/releases/latest/download/userflow-all-ai-skills.zip) and copy the folders inside its `skills/` folder into your agent's skills folder (see [Manual](#manual-any-agent)). Don't upload it to claude.ai or Claude Desktop, which take one skill per zip.
