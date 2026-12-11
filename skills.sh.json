@@ -51,7 +51,8 @@
       "description": "Run a whole Userflow playbook from one skill, start to finish.",
       "skills": [
         "userflow-run-knowledge-loop-playbook",
-        "userflow-run-experience-health-check-playbook"
+        "userflow-run-experience-health-check-playbook",
+        "userflow-run-feature-launch-playbook"
       ]
     }
   ]
