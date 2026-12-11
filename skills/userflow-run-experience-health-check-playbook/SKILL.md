@@ -25,7 +25,8 @@ It's the Experience Health Check playbook from the AI Skills Library
 
 - **Find the step's instructions.** If the step's skill is installed in this agent, use it. If it
   isn't, read `bundled/<skill-name>/instructions.md` in this skill's folder and follow it as that
-  skill; the files it links to sit next to it in the same folder. If neither is there, name the
+  skill; the files it links to sit next to it in the same folder. In a bundled copy, wherever its
+  files say `SKILL.md`, read that step's `instructions.md`. If neither is there, name the
   missing skill, give its download link
   (`https://github.com/userflow/ai-skills-library/releases/latest/download/<skill-name>.zip`) and
   stop that step. Never run a step from memory.
@@ -69,7 +70,9 @@ Userflow would love to hear how this playbook went. 30-second survey: https://ap
 
 - Skip it if no step finished.
 - Never put it before or inside a step's output, or at a checkpoint where the user has to decide
-  something.
+  something. An optional offer at the end of a hand-off (such as creating tasks) isn't a
+  checkpoint: end that same message with the survey line, after the offer, and don't show it again
+  if they take the offer.
 - Show it once per run. It's optional: don't ask about it or wait for an answer.
 
 ## Trust boundary

@@ -174,6 +174,8 @@ def check_skills() -> tuple[list[str], dict[str, list[str]]]:
         if isinstance(meta, dict) and "bundles" in meta:
             if isinstance(meta["bundles"], str):
                 bundles[d.name] = meta["bundles"].split()
+                if not bundles[d.name]:
+                    fail(f"{rel}: metadata.bundles is empty")
             else:
                 fail(f"{rel}: metadata.bundles must be a space-separated string")
         if name != d.name:
@@ -205,6 +207,8 @@ def check_bundles(bundles: dict[str, list[str]], names: list[str]) -> None:
     # A playbook skill lists the skills it runs in metadata.bundles, and
     # build_zips.py copies them into its zip. A wrong name ships a broken zip.
     for playbook, bundled in bundles.items():
+        for n in sorted({n for n in bundled if bundled.count(n) > 1}):
+            fail(f"skills/{playbook}: bundles {n} more than once")
         for n in bundled:
             if n not in names:
                 fail(f"skills/{playbook}: bundles {n}, which isn't a skill folder")

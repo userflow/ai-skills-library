@@ -301,7 +301,9 @@ published; for this run, give each pick's checklist as text to copy.
 
 **Feedback survey.** Once the report and checklists are delivered, end with this line, once per run.
 Never put it before or inside the report, or at a question the user has to answer, and don't wait
-for a reply:
+for a reply. An optional offer at the end of the hand-off (the task offer above) isn't such a
+question: end that same message with the line, after the offer, and don't show it again if they
+take the offer:
 
 How did this go? Tell Userflow in a 30-second survey: https://app.userflow.com/?userflow=1a87167c-0618-4017-9a61-27c282da138a
 

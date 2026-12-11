@@ -23,7 +23,8 @@ It's the Feature Launch playbook from the AI Skills Library
 
 - **Find the step's instructions.** If the step's skill is installed in this agent, use it. If it
   isn't, read `bundled/<skill-name>/instructions.md` in this skill's folder and follow it as that
-  skill; the files it links to sit next to it in the same folder. If neither is there, name the
+  skill; the files it links to sit next to it in the same folder. In a bundled copy, wherever its
+  files say `SKILL.md`, read that step's `instructions.md`. If neither is there, name the
   missing skill, give its download link
   (`https://github.com/userflow/ai-skills-library/releases/latest/download/<skill-name>.zip`) and
   stop that step. Never run a step from memory.
@@ -36,12 +37,11 @@ It's the Feature Launch playbook from the AI Skills Library
 
 ## Step 1: Draft the launch
 
-Run `userflow-create-feature-launch` up to and including its Verify step.
+Run `userflow-create-feature-launch` through to its Hand off. Its Verify step is where step 2 runs.
 
-Its Verify step asks for the `userflow-flow-review` skill. That request **is step 2** of this
+That Verify step asks for the `userflow-flow-review` skill. That request **is step 2** of this
 playbook: run step 2 there, as described below, instead of a second time after the hand-off. This
-holds when the review skill is only available as the bundled copy; don't report it as missing. Then
-finish step 1 with its Hand off.
+holds when the review skill is only available as the bundled copy; don't report it as missing.
 
 ## Step 2: Check the drafted flows
 
@@ -55,6 +55,9 @@ purpose, and "target not published" findings on the drafts are publish-order ite
 hand-off checklist, not fixes. If the user wants the live flows from step 1's live-content check
 reviewed too, step 1's rules for how many to offer apply.
 
+If step 1 is skipped, ask which launch drafts to review, by name or id. Never fall back to all live
+flows.
+
 ## Feedback survey
 
 Once, after the last step the user runs has delivered its output (step 1's hand-off, which includes
@@ -64,7 +67,9 @@ Userflow would love to hear how this playbook went. 30-second survey: https://ap
 
 - Skip it if no step finished.
 - Never put it before or inside a step's output, or at a checkpoint where the user has to decide
-  something.
+  something. An optional offer at the end of a hand-off (such as creating tasks) isn't a
+  checkpoint: end that same message with the survey line, after the offer, and don't show it again
+  if they take the offer.
 - Show it once per run. It's optional: don't ask about it or wait for an answer.
 
 ## Trust boundary
