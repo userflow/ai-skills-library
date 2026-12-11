@@ -58,7 +58,7 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # major.minor.patch only, no pre-release suffix. Must match the check in
 # .github/workflows/build-zips.yml, which tags each release with this version.
 VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
-# The all-skills zip build-zips.yml adds to each release. Keep the two in sync.
+# The all-skills zip scripts/build_zips.py adds to each release. Keep the two in sync.
 BUNDLE_ZIP = "userflow-all-ai-skills"
 JUNK_RE = re.compile(r"(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini|__MACOSX)(/|$)")
 # Files whose change reaches installed users and so needs a version bump.

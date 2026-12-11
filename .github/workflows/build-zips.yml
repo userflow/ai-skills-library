@@ -106,21 +106,19 @@ jobs:
             exit 1
           fi
 
+      - name: Set up Python
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
       - name: Build the zips
         if: steps.check.outputs.skip != 'true'
+        # One zip per skill, plus userflow-all-ai-skills.zip. A playbook skill's
+        # zip also carries the skills it bundles (see scripts/build_zips.py).
         run: |
-          if [ -e skills/userflow-all-ai-skills ]; then
-            echo "::error::A skill named userflow-all-ai-skills would be overwritten by the userflow-all-ai-skills.zip bundle. Rename the skill."
-            exit 1
-          fi
-          mkdir out
-          cd skills
-          for d in */; do
-            name="${d%/}"
-            zip -qrX "../out/$name.zip" "$name"
-          done
-          cd ..
-          zip -qrX out/userflow-all-ai-skills.zip skills
+          pip install --quiet pyyaml==6.0.3
+          python3 scripts/build_zips.py out
 
       - name: Publish the release
         if: steps.check.outputs.skip != 'true'
