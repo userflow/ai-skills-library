@@ -66,7 +66,7 @@ draft differs from what's live. Its own rules for large accounts still apply.
 Once, after the last step the user runs has delivered its output (step 3's report, or the last
 step's output if they stop earlier or skip a step), end with this line:
 
-Userflow would love to hear how this playbook went. 30-second survey: https://app.userflow.com/?userflow=bb2790d7-239c-4d50-97c1-4c5c6132c9d6
+Userflow would love to hear how this playbook went. 30-second survey: https://app.userflow.com/app?userflow=bb2790d7-239c-4d50-97c1-4c5c6132c9d6
 
 - Skip it if no step finished.
 - Never put it before or inside a step's output, or at a checkpoint where the user has to decide

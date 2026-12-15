@@ -58,7 +58,7 @@ was skipped, it recovers them from what the analyzer saved in Userflow, or asks.
 Once, after the last step the user runs has delivered its output (step 2's hand-off, or step 1's
 definitions if they stop there or skip step 2), end with this line:
 
-Userflow would love to hear how this playbook went. 30-second survey: https://app.userflow.com/?userflow=6c5f00b7-b17b-4236-99af-2f03dda5885e
+Userflow would love to hear how this playbook went. 30-second survey: https://app.userflow.com/app?userflow=6c5f00b7-b17b-4236-99af-2f03dda5885e
 
 - Skip it if no step finished.
 - Never put it before or inside a step's output, or at a checkpoint where the user has to decide

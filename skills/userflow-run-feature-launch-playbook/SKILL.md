@@ -63,7 +63,7 @@ flows.
 Once, after the last step the user runs has delivered its output (step 1's hand-off, which includes
 the step 2 review, or the last output if they stop earlier), end with this line:
 
-Userflow would love to hear how this playbook went. 30-second survey: https://app.userflow.com/?userflow=e29ec24f-0802-4ed9-9da4-e3e9924bbe2d
+Userflow would love to hear how this playbook went. 30-second survey: https://app.userflow.com/app?userflow=e29ec24f-0802-4ed9-9da4-e3e9924bbe2d
 
 - Skip it if no step finished.
 - Never put it before or inside a step's output, or at a checkpoint where the user has to decide

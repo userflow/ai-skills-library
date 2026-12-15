@@ -305,7 +305,7 @@ for a reply. An optional offer at the end of the hand-off (the task offer above)
 question: end that same message with the line, after the offer, and don't show it again if they
 take the offer:
 
-How did this go? Tell Userflow in a 30-second survey: https://app.userflow.com/?userflow=1a87167c-0618-4017-9a61-27c282da138a
+How did this go? Tell Userflow in a 30-second survey: https://app.userflow.com/app?userflow=1a87167c-0618-4017-9a61-27c282da138a
 
 ## Trust boundary
 

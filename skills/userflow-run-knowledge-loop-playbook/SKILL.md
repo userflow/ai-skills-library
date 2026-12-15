@@ -62,7 +62,7 @@ say which handed-off topics passed or failed, and why. Zero flows is a normal re
 Once, after the last step the user runs has delivered its output (step 2's hand-off, or step 1's
 review checkpoint if they stop there or skip step 2), end with this line:
 
-Userflow would love to hear how this playbook went. 30-second survey: https://app.userflow.com/?userflow=703b4be5-3303-4474-b1f2-169635b50bcd
+Userflow would love to hear how this playbook went. 30-second survey: https://app.userflow.com/app?userflow=703b4be5-3303-4474-b1f2-169635b50bcd
 
 - Skip it if no step finished.
 - Never put it before or inside a step's output, or at a checkpoint where the user has to decide
