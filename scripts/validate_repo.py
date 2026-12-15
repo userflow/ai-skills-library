@@ -58,7 +58,7 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # major.minor.patch only, no pre-release suffix. Must match the check in
 # .github/workflows/build-zips.yml, which tags each release with this version.
 VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
-# The all-skills zip build-zips.yml adds to each release. Keep the two in sync.
+# The all-skills zip scripts/build_zips.py adds to each release. Keep the two in sync.
 BUNDLE_ZIP = "userflow-all-ai-skills"
 JUNK_RE = re.compile(r"(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini|__MACOSX)(/|$)")
 # Files whose change reaches installed users and so needs a version bump.
@@ -156,8 +156,9 @@ def parse_frontmatter(path: Path):
         return None, text
 
 
-def check_skills() -> list[str]:
+def check_skills() -> tuple[list[str], dict[str, list[str]]]:
     names = []
+    bundles: dict[str, list[str]] = {}
     for d in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
         rel = d.relative_to(ROOT)
         skill_md = d / "SKILL.md"
@@ -169,6 +170,14 @@ def check_skills() -> list[str]:
             continue
         name, desc = fm.get("name", ""), fm.get("description", "")
         names.append(d.name)
+        meta = fm.get("metadata") or {}
+        if isinstance(meta, dict) and "bundles" in meta:
+            if isinstance(meta["bundles"], str):
+                bundles[d.name] = meta["bundles"].split()
+                if not bundles[d.name]:
+                    fail(f"{rel}: metadata.bundles is empty")
+            else:
+                fail(f"{rel}: metadata.bundles must be a space-separated string")
         if name != d.name:
             fail(f"{rel}: frontmatter name {name!r} must equal the folder name")
         if not NAME_RE.match(name) or len(name) > 64:
@@ -191,7 +200,20 @@ def check_skills() -> list[str]:
         skill_text = body + "".join(p.read_text() for p in sorted(d.glob("references/*.md")))
         if any(t in skill_text for t in END_USER_CONTENT_TOOLS) and "\n## Trust boundary" not in body:
             fail(f"{rel}: reads end-user text but has no '## Trust boundary' section")
-    return names
+    return names, bundles
+
+
+def check_bundles(bundles: dict[str, list[str]], names: list[str]) -> None:
+    # A playbook skill lists the skills it runs in metadata.bundles, and
+    # build_zips.py copies them into its zip. A wrong name ships a broken zip.
+    for playbook, bundled in bundles.items():
+        for n in sorted({n for n in bundled if bundled.count(n) > 1}):
+            fail(f"skills/{playbook}: bundles {n} more than once")
+        for n in bundled:
+            if n not in names:
+                fail(f"skills/{playbook}: bundles {n}, which isn't a skill folder")
+            elif n in bundles:
+                fail(f"skills/{playbook}: bundles {n}, which is itself a playbook (bundles can't nest)")
 
 
 def check_indexes(skill_names: list[str]) -> None:
@@ -251,7 +273,8 @@ def main() -> int:
     args = ap.parse_args()
 
     claude = check_manifests()
-    names = check_skills()
+    names, bundles = check_skills()
+    check_bundles(bundles, names)
     check_indexes(names)
     check_tracked_files()
     if args.base:

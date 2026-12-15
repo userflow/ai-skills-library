@@ -45,6 +45,16 @@
         "userflow-optimize-autostart",
         "userflow-optimize-labels"
       ]
+    },
+    {
+      "title": "Run a playbook",
+      "description": "Run a whole Userflow playbook from one skill, start to finish.",
+      "skills": [
+        "userflow-run-knowledge-loop-playbook",
+        "userflow-run-experience-health-check-playbook",
+        "userflow-run-feature-launch-playbook",
+        "userflow-run-plg-onboarding-playbook"
+      ]
     }
   ]
 }
