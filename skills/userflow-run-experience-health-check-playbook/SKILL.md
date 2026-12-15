@@ -32,6 +32,9 @@ It's the Experience Health Check playbook from the AI Skills Library
   stop that step. Never run a step from memory.
 - **One step at a time.** Before each step, say in one line what it does and ask whether to run it
   or skip it. The user can stop at any point.
+- **Number only this playbook's steps.** Never show the customer a step, part or stage number from
+  inside a skill, because it clashes with the steps here. Name the work instead, such as "the label
+  plan".
 - **Ask once.** Carry the company, environment and the user's role from step 1 into the later steps.
   Don't ask for them again.
 - **Each step keeps its own rules.** Every checkpoint, approval and publish rule in a step's

@@ -30,6 +30,9 @@ It's the Feature Launch playbook from the AI Skills Library
   stop that step. Never run a step from memory.
 - **One step at a time.** Before each step, say in one line what it does and ask whether to run it
   or skip it. The user can stop at any point.
+- **Number only this playbook's steps.** Never show the customer a step, part or stage number from
+  inside a skill, because it clashes with the steps here. Name the work instead, such as "the
+  live-content check".
 - **Ask once.** Carry the company and environment from step 1 into step 2. Don't ask for them again.
 - **Each step keeps its own rules.** Every checkpoint, approval and publish rule in a step's
   instructions applies in full. "Run the whole playbook" is not approval for anything inside a step.
@@ -47,8 +50,9 @@ holds when the review skill is only available as the bundled copy; don't report 
 
 Run `userflow-flow-review` on **only** the flows step 1 created or reused in this run: the
 walkthrough, the reminder and the in-context prompt, named by id. Not all live flows, which is that
-skill's default when no flow is named. The announcement isn't a `flow`, so step 1's own checks cover
-it.
+skill's default when no flow is named. Read each flow again with `get_flow_details` when the review
+starts, in case the user edited a draft since step 1 read it. The announcement isn't a `flow`, so
+step 1's own checks cover it.
 
 Apply the expectations step 1 sets for this review: the reminder and the prompt have no goal step on
 purpose, and "target not published" findings on the drafts are publish-order items for the
