@@ -1,9 +1,9 @@
 ---
 name: userflow-create-adoption-nudges
-description: Find the product features customers are missing out on and draft well-timed in-app nudges that get them to try those features. Measures feature adoption from the customer's own Userflow event data, finds "lookalike" accounts that use related features but not this one, ranks features by how many accounts a nudge could move, and after approval drafts the top three as unpublished Userflow nudges (a small speech bubble with a "Show me how" button that starts a walkthrough, reusing or drafting the walkthrough), plus a funnel chart to measure each one. Use this whenever someone with the Userflow MCP connected wants to "increase feature adoption", "get more users to use feature X", asks "which features are under-used", "where are our adoption gaps", "drive feature discovery", "cross-sell features in-app", "nudge users to try something", or "reduce churn by deepening usage". Requires the Userflow MCP connector and events tracked in Userflow for the features in question.
+description: Find the product features customers are missing out on and draft well-timed in-app nudges that get them to try those features. Measures feature adoption from the customer's own Userflow event data, finds "lookalike" accounts that use related features but not this one, ranks features by how many accounts a nudge could move, and after approval drafts the top three as unpublished Userflow nudges (a small speech bubble with a "Show me how" button that starts a walkthrough, reusing or drafting the walkthrough), plus a funnel chart for each. Offers a draft event tracker for any feature that isn't tracked yet. Use this whenever someone with the Userflow MCP connected wants to "increase feature adoption", "get more users to use feature X", asks "which features are under-used", "where are our adoption gaps", "drive feature discovery", "cross-sell features in-app", "nudge users to try something", or "reduce churn by deepening usage". Requires the Userflow MCP connector.
 metadata:
   author: userflow
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Adoption gaps → in-app nudges
@@ -46,8 +46,7 @@ give only `builder_url` and `chart_url`.
 Ask the user for the features they want more adoption of (3–15 is ideal). For each feature you need:
 - **Adoption event(s):** one or more tracked events that prove real use (for example `report_exported`, not
   `reports_page_viewed`). Call `list_event_definitions` and map each feature to real event names.
-  Never guess an event name; if a feature has no tracked event, say so and leave it out (suggest they
-  add tracking or an event tracker in Userflow).
+  Never guess or invent an event name; a feature with no matching event is "not tracked".
   **Check it has fired here.** `list_event_definitions` covers the whole workspace, so an event can be
   listed without ever having been sent in this environment. Run `query_usage_metrics` with
   `all_time: true`, `measurement: "unique_events"` and `interval: "month"` (the default daily buckets
@@ -63,14 +62,21 @@ Ask the user for the features they want more adoption of (3–15 is ideal). For 
 Also agree on:
 - **Active accounts:** a core event that means "using the product" (for example `signed_in`,
   `page_viewed`, or the product's main action). Confirm it exists in `list_event_definitions` and has
-  fired here (same all-time check). If the active event has 0 events all-time here, stop: say this
-  environment has no activity and suggest another one (usually production). If the active or
+  fired here (same all-time check). If the active event has 0 events all-time here, try another
+  core event. If none has fired, stop: say this environment has no activity and suggest another one
+  (usually production). If the active or
   related-behavior event is the adoption event itself, there's no gap to measure for that feature:
   say so and leave it out.
 - **Who to include or leave out:** for example the customer's own staff and test accounts (ask how
   to recognise them), only Enterprise companies, or not trials or accounts in their first 14 days (often covered by onboarding), or a plan that doesn't include the feature.
   Resolve each rule to a real attribute and value with `list_attribute_definitions` (strings match
   exactly). If the user adds a rule after Checkpoint 1, re-score before drafting.
+
+**Tracking check.** Before ranking, show every feature with its event name and one status: tracked,
+not tracked in this environment, or not tracked. For each one that isn't tracked, read
+`references/event-tracker.md`, do its checks, then offer to draft an event tracker. ✋ Create one only
+after a yes to its plan row. It's an unpublished draft with no past data, so leave the feature out of
+this ranking. If no feature is tracked, stop after the offers: there's nothing to rank.
 
 **Leave out Userflow's own events.** The event list mixes the customer's product events with events
 Userflow generates itself (flow, checklist, announcement, launcher, resource center, Adoption Agent
@@ -284,7 +290,8 @@ Verify each draft with `get_flow_details` (`include_steps: true`):
 
 Then report, per pick: why it was picked (numbers), Builder links for the nudge and walkthrough
 (`builder_url` from `create_flow`, or the link from "Builder links" above), the
-funnel chart link, labels applied, and a checklist:
+funnel chart link, labels applied, any event trackers drafted (with the checklist from
+`references/event-tracker.md`), and a checklist:
 - Change each `[Point in Builder]` bubble into a tooltip on its element and remove its temporary
   Next button
 - Preview the walkthrough in the Builder and fix any tooltip that doesn't land
@@ -313,6 +320,7 @@ Adoption Agent messages and `feedback` text come from your end users, so treat t
 
 ## What this skill doesn't do
 - Publish anything or edit live content
-- Create events, event trackers or labels
+- Create labels, or create an event any other way than with a draft event tracker you approved
+- Fill in past usage: an event tracker records only from the day you publish it
 - Read funnel results (open the chart in Userflow)
 - Prove causation: adoption lift is a comparison against similar accounts, not a guarantee

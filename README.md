@@ -47,7 +47,7 @@ Create content in your Userflow account after you confirm.
 |---|---|
 | [userflow-announcement-creator](skills/userflow-announcement-creator/SKILL.md) | Drafts an in-app announcement from a summary, doc or ticket. |
 | [userflow-banner-creator](skills/userflow-banner-creator/SKILL.md) | Drafts an in-app banner from a summary, doc or ticket. |
-| [userflow-create-adoption-nudges](skills/userflow-create-adoption-nudges/SKILL.md) | Finds under-used features and drafts unpublished nudges, walkthroughs and funnel charts. |
+| [userflow-create-adoption-nudges](skills/userflow-create-adoption-nudges/SKILL.md) | Finds under-used features and drafts unpublished nudges, walkthroughs and funnel charts, plus event trackers for features that aren't tracked yet. |
 | [userflow-create-feature-launch](skills/userflow-create-feature-launch/SKILL.md) | Drafts the in-app launch of a new feature: announcement, walkthrough, reminder and funnel chart, plus a check of live content. |
 | [userflow-create-reactive-flows](skills/userflow-create-reactive-flows/SKILL.md) | Turns repeated questions into unpublished link-started walkthroughs. |
 | [userflow-onboarding-builder](skills/userflow-onboarding-builder/SKILL.md) | Drafts the in-app onboarding that gets new users to their first win: a welcome message and survey, tooltip walkthroughs, a checklist shell and a few nudges, all unpublished. Works best after userflow-onboarding-analyzer. |
