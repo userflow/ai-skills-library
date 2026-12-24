@@ -180,11 +180,11 @@ Every check here applies to flows (tours). Numbers skip the checks that only app
 ### CHK-19 Manual start only, with no visible way to start it
 - severity: medium   certainty: risk
 - applies_to: flow
-- detect: `draft.start_frequency` absent or "never" AND no other reviewed flow has an action with `other_flow_id == this id`. Launcher / checklist / resource-center links are not readable, so always phrase as a question.
+- detect: `draft.start_frequency` absent or "never" AND no other reviewed flow has an action with `other_flow_id == this id`. Then look for what starts it, once for the whole review: `list_flows {types: "checklist,resource_center", state: "published"}` and `GFD` (this `env_id`, `include_steps: true`) on each, at most 10 — say so if you capped it. A checklist starts the flow when a task in `draft.checklist.tasks` has an action `{type: "start_flow", other_flow_id: this id}`. A resource center starts it when a `flows` block in `draft.resource_center.blocks` has a `flow_items[].flow_id == this id`, or an `action` block has that `start_flow` action. A starter counts only if it is published in this environment (a `flow_envs` entry with `published_version_id`). Then: (a) a starter is published here → no finding; name it with the flow ("Started from <checklist> → <task>"). (b) the only starters are published in other environments → report it, certainty likely. (c) none → ask. Launchers, links, `userflow.start()` and Adoption Agent suggestions are not readable, so (c) is always a question.
 - why: `never` flows are excluded from auto-start. A trigger on a hidden first step is not a start rule, and a link or button that points at an unpublished flow never starts it.
-- tell_the_user: "This never starts by itself. How should users start it — a launcher, checklist, resource center, link or userflow.start()? (I can't see those.)"
-- fix: Turn on auto-start with a rule, or wire up a launcher / checklist task.
-- false_positive_guard: user already named the entry point; or the flow is published and `query_flow_metrics` shows sessions in the last 30 days — something is starting it, so no finding. Published with zero sessions in the window is a fact, not a guess: put it under "Should fix" and say nothing is starting it (CHK-48); only the cause stays a question.
+- tell_the_user: (b) "<checklist or resource center> starts this flow, but it isn't published in <env>, so nothing starts it here." (c) "This never starts by itself, and no published checklist or resource center starts it. How should users start it — a launcher, a link or userflow.start()? (I can't see those.)"
+- fix: Turn on auto-start with a rule, or wire up a launcher, checklist task or resource center item and publish it in this environment.
+- false_positive_guard: user already named the entry point (if it is a checklist or resource center, read that one and skip the wider lookup); or the flow is published and `query_flow_metrics` shows sessions in the last 30 days — something is starting it, so no finding. Published with zero sessions in the window is a fact, not a guess: put it under "Should fix" (CHK-48); only the cause stays a question. With a starter published here (a), say the flow is listed in it but nobody has started it from there in the window. With none, say nothing is starting it. `GFD` returns the starter's draft: if its `draft_dirty` is true, say the live version may differ. If a checklist comes back without `tasks`, or a resource center without `blocks` (a connector that hasn't been updated), it wasn't read: use (c) and ask about checklists and resource centers too.
 - doc: flow-not-starting
 
 ### CHK-20 "Once per user" / start limit is used up by any earlier start
@@ -287,7 +287,7 @@ Every check here applies to flows (tours). Numbers skip the checks that only app
 ### CHK-30 Live data: users are hitting "element not found"
 - severity: high   certainty: definite
 - applies_to: flow (published)
-- detect: step 6 `query_usage_metrics` on `tooltip_target_missing` returns count > 0 for this flow. Compare per step: each step's count against that step's views from the `query_flow_metrics` step funnel; use the flow's total views only when the step funnel is missing, and say so. Ratio >= 20% → high; 5–20% → medium; lower → low. Name the worst steps with both numbers ("7 of 63 views").
+- detect: step 5 `query_usage_metrics` on `tooltip_target_missing` returns count > 0 for this flow. Compare per step: each step's count against that step's views from the `query_flow_metrics` step funnel; use the flow's total views only when the step funnel is missing, and say so. Ratio >= 20% → high; 5–20% → medium; lower → low. Name the worst steps with both numbers ("7 of 63 views").
 - why: each missing target is reported once per step and written as a `tooltip_target_missing` event; with theme behavior "end" the flow is then ended.
 - tell_the_user: "In the last 30 days, <n> of <m> sessions couldn't find the element on step '<name>'."
 - fix: CHK-14 hide rule, CHK-28 selector, CHK-29 wait step — whichever applies to that step.
@@ -418,7 +418,7 @@ Every check here applies to flows (tours). Numbers skip the checks that only app
 ### CHK-43 Several auto-start flows for the same audience, no throttle
 - severity: medium   certainty: risk
 - applies_to: flow
-- detect: (step 5 competition scan) this flow auto-starts AND >= 1 other published auto-start flow has a start rule that is not obviously disjoint (same page pattern, or no page node) AND this flow has no `throttle_value`/`throttle_unit`. Report count and names; note `priority` values.
+- detect: (step 4 competition scan) this flow auto-starts AND >= 1 other published auto-start flow has a start rule that is not obviously disjoint (same page pattern, or no page node) AND this flow has no `throttle_value`/`throttle_unit`. Report count and names; note `priority` values.
 - why: only one flow runs at a time and nothing interrupts it; flows a user has never seen come first, then the least recently seen, and only then priority; without a throttle the next one starts as soon as the first closes.
 - tell_the_user: "<n> other auto-start flows can match the same users. Only one shows at a time; priority is only a tie-breaker; without a throttle they pop up back to back."
 - fix: Set "at least X after any other flow"; make audiences disjoint; keep auto-start flows short with a clear exit.
@@ -452,7 +452,7 @@ Every check here applies to flows (tours). Numbers skip the checks that only app
 - why: no single rule — it means no user in this env has satisfied publish + audience + install together.
 - tell_the_user: "It has been live since <date> with zero views in the last 30 days. Either nobody matches the rules above, or the site isn't loading Userflow with this environment's token / identifying users."
 - fix: Work through the targeting findings first; then the install questions in "Cannot verify".
-- false_positive_guard: very recent publish. For a manual-start flow, report it under CHK-19 instead and cite the zero views as evidence that nothing is starting it. If it was first published more than 30 days ago, also name it in the stale list (CHK-66), without writing a second finding.
+- false_positive_guard: very recent publish. For a manual-start flow, report it under CHK-19 instead and cite the zero views as evidence that nothing is starting it, or that nobody uses the starter CHK-19 found. If it was first published more than 30 days ago, also name it in the stale list (CHK-66), without writing a second finding.
 - doc: install-check
 
 ### CHK-49 Live funnel shows users stalling at one step

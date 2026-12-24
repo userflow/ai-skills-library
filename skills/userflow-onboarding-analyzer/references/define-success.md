@@ -34,6 +34,8 @@ Stop the First Strike step. Tell the customer, in plain words:
   [No-code event tracking](https://help.userflow.com/docs/no-code-event-tracking). Developers can
   also send the event with `userflow.track` or the API (https://docs.userflow.com/docs/api), or sync
   it from a connected tool such as Segment or Mixpanel.
+- If the first win is a click or a page in the product, offer to draft the event tracker now (the
+  "Offer an event tracker" rule in `SKILL.md`).
 - Tracking isn't retroactive, so the event only counts from the day it is set up. As soon as it has
   fired once, run this step again: the segments can use it straight away, and the onboarding drafts
   can target it. The data checks need history, so the Straight Line numbers are ready about 30 days
@@ -51,8 +53,8 @@ stand-in to offer. Say so plainly, list the events the customer would need to tr
 win, the "actively using" event and any setup step), and finish this mode with the definitions as
 assumptions only. Create no segments. Say what this means for the next steps: the shortest path
 report sorts steps by judgement alone, the weekly check can't run yet, and the
-`userflow-onboarding-builder` skill can still draft a welcome message, walkthroughs and a checklist
-shell, but no nudges or follow-ups.
+`userflow-onboarding-builder` skill can still draft a welcome message, walkthroughs and a checklist,
+but no nudges or follow-ups unless it drafts event trackers for the missing events.
 
 ## 4. Choose the First Strike and test it against the data
 

@@ -1,9 +1,9 @@
 ---
 name: userflow-onboarding-builder
-description: "Draft the in-app onboarding that gets new users to their first win, following product-led growth (PLG) best practices. Creates unpublished Userflow drafts only, after the customer approves a plan: a welcome message, an optional welcome survey that saves each user's goal, tooltip walkthroughs for the essential steps, a checklist shell with a ready-to-paste task list, and a small number of nudges for users who stall or who have already reached the first win. Explains what it builds, what it leaves out and why, and adapts when the first win isn't tracked yet. Use when someone with the Userflow MCP connected wants to 'build onboarding', 'create a welcome flow', 'add an onboarding checklist', 'nudge new users who get stuck', 'set up a welcome survey' or 'draft the first-session experience'. Works best after userflow-onboarding-analyzer. Requires the Userflow MCP connector."
+description: "Draft the in-app onboarding that gets new users to their first win, following product-led growth (PLG) best practices. Creates unpublished Userflow drafts only, after the customer approves a plan: a welcome message, an optional welcome survey that saves each user's goal, tooltip walkthroughs for the essential steps, a checklist with its tasks, and a small number of nudges for users who stall or who have already reached the first win. Explains what it builds, what it leaves out and why, and offers a draft event tracker when the first win or a step isn't tracked yet. Use when someone with the Userflow MCP connected wants to 'build onboarding', 'create a welcome flow', 'add an onboarding checklist', 'nudge new users who get stuck', 'set up a welcome survey' or 'draft the first-session experience'. Works best after userflow-onboarding-analyzer. Requires the Userflow MCP connector."
 metadata:
   author: userflow
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Onboarding Builder
@@ -131,19 +131,32 @@ If none of these exist, say the Onboarding Analyzer finds these and offer two ch
 `userflow-onboarding-analyzer` first, or give the First Strike and the green and yellow steps now.
 Confirm every event name in `list_event_definitions` and check it has fired in this environment.
 
-**If the First Strike isn't tracked yet,** say what that changes, then carry on (details in
-`references/onboarding-patterns.md`):
+**If the First Strike or a green step isn't tracked yet,** read `references/event-tracker.md`, do
+its checks and ask its questions, then offer a draft event tracker for it. Show each tracker as its
+own row in the plan (Step 3) and create it only after a yes to that row. Then, per event:
 
-- The welcome message and checklist target new users by signup date alone, so a user who already had
-  the first win may still see them once.
-- The checklist's last task is completed by finishing the walkthrough instead of by the first win.
-- Stall nudges use the green step events only. If no green step is tracked either, they can't be
-  built.
-- Follow-ups after the first win can't be built, because they start on the first win.
+- **A tracker with an event name is approved, or an unpublished one already records this action**
+  (the definitions block says "unpublished tracker", or the reference's check finds it): build with
+  that event as if it were tracked. The event exists as soon as the tracker is saved, so the drafts
+  can use it, and the "has fired" check doesn't apply to it. It records nothing until the tracker is
+  published, so mark every item that uses it "waits for the tracker" in the plan and the hand-off,
+  and put the tracker first in the publish order (Step 6).
+- **No tracker** (the customer said no, it is an empty tracker, or the tool doesn't accept
+  trackers): build without the event. For a green step, its checklist task is completed by
+  finishing the walkthrough and it gets no nudge. For the First Strike, say what that changes, then
+  carry on (details in `references/onboarding-patterns.md`):
+  - The welcome message and checklist target new users by signup date alone, so a user who already
+    had the first win may still see them once.
+  - The checklist's last task is completed by finishing the walkthrough instead of by the first win.
+  - Stall nudges use the green step events only. If no green step is tracked either, they can't be
+    built.
+  - Follow-ups after the first win can't be built, because they start on the first win.
 
-Link [No-code event tracking](https://help.userflow.com/docs/no-code-event-tracking) and say: once
-the event has fired, run this skill again to add the first-win rules to the drafts. If the
-definitions name a stand-in First Strike, build with it and say the same.
+  For either, link [No-code event tracking](https://help.userflow.com/docs/no-code-event-tracking)
+  and say: once the event has fired, run this skill again to add its rules to the drafts.
+
+If the definitions name a stand-in First Strike, build with it and say to run this skill again once
+the real event has fired.
 
 ## Step 2: Check what new users already see
 
@@ -171,12 +184,20 @@ if the customer has it. Don't edit or unpublish anything.
 
 ## Step 3: ✋ Approval point 1, the plan
 
-Show a table of what will be created: item, what it does, who sees it (the start condition in plain
-words), Why, and any live content it reuses. Then list what is left out on purpose (each yellow and
-red step) with the reason, and anything that can't be built yet because an event isn't tracked. Then
-ask, as options:
+Read `references/onboarding-patterns.md` first: the plan's start conditions, checklist tasks and
+nudges follow its rules.
 
-- which items to build (multiple answers allowed);
+Show a table of what will be created: item, what it does, who sees it (the start condition in plain
+words), Why, and any live content it reuses. Under the checklist, list its tasks: the name, what
+clicking it starts, and what marks it done. Add one row per event tracker (the plan row from
+`references/event-tracker.md`, with what a yes does), and mark each item that waits for a tracker.
+Show a tracker that already exists as a row too, marked as nothing to approve.
+Then list what is left out on purpose (each yellow and red step) with the reason, and anything that
+can't be built yet because an event isn't tracked. Then ask, as options:
+
+- which items to build (multiple answers allowed), with each event tracker as its own option. If
+  the customer turns a tracker down, apply the "No tracker" rules from Step 1 to the items that
+  waited for it, show the plan again and ask for the yes again;
 - for each item that live content already covers: reuse, improve as a separate draft, or build new;
 - for the welcome survey, which two to four goals to offer, drawn from the customer's own wording
   (their website, existing goal pickers or goal attributes);
@@ -193,22 +214,31 @@ Read `references/flow-building.md` before the first `create_flow` call and
 `references/onboarding-patterns.md` before building any item.
 
 A button that starts another flow needs that flow's ID, which exists only once the flow is created.
-So build the flows that others start first, in this order:
+A rule on a new event needs the event to exist, which it does once its tracker is saved. So build
+in this order:
 
-1. Tooltip walkthrough for the green steps.
-2. Checklist shell, then the task list for the customer to add in the Builder.
-3. Welcome message, with the survey inside it if the customer wants one. Its last button starts the
-   checklist (or the walkthrough) using the ID from step 1 or 2.
-4. Nudges for users who stall. Their button starts the walkthrough.
-5. Follow-ups after the first win.
+1. Event trackers the customer approved (`references/event-tracker.md`, sections 4 and 5).
+2. Tooltip walkthrough for the green steps.
+3. Checklist with its tasks. Each task starts the walkthrough using the ID from step 2.
+4. Welcome message, with the survey inside it if the customer wants one. Its last button starts the
+   checklist (or the walkthrough) using the ID from step 2 or 3.
+5. Nudges for users who stall. Their button starts the walkthrough.
+6. Follow-ups after the first win.
 
 If an item the customer chose to reuse is already live, use its ID from `list_flows`. Never create a
 `start_flow` action without an `other_flow_id`.
 
+If the customer chose to improve a live walkthrough as a separate draft, copy it with
+`duplicate_flow` and edit the copy (`references/flow-building.md`, section 7). The copy keeps the
+element targets recorded in the Builder, which a draft built from scratch can't have. Steps with a
+recorded target can't be rewritten here, so their text changes go in the hand-off. Never edit the
+original.
+
 ## Step 5: Verify
 
 For each draft, call `get_flow_details` with `include_steps: true` and confirm that it saved as sent:
-steps, actions, start condition, frequency and pacing. Fix anything that didn't, once.
+steps, actions, start condition, frequency and pacing. For the checklist, confirm every task is
+there with its action and its completion rule. Fix anything that didn't save, once.
 
 **"Has not done" counts can't be computed.** Userflow's counting tools (`list_users`,
 `query_usage_metrics`, and member counts of a segment) return 0 for any rule that a user has not done
@@ -235,15 +265,18 @@ Report, per item: what it is, why it exists, who it starts for, the Builder link
 `create_flow`), and what is left to finish by hand. Then give this checklist:
 
 - Open each draft in the Builder and preview it to check the content and the tooltip positions.
-- Finish what the Builder has to do: point tooltips at their elements where marked, and add the
-  checklist tasks from the list provided.
+- Finish what the Builder has to do: point tooltips at their elements where marked. If the checklist
+  was created without its tasks, add them from the list provided.
+- Open the checklist and check each task: what it starts and what marks it done.
 - Check who each draft starts for. Read each start condition in the Builder and confirm it says what
   you expect. If you have a staging environment, publish there first and sign in as a new test user
   to see the drafts start in order.
 - Check the plan's survey question limit in billing settings. Questions count only once a flow is
   published.
-- Publish in this order: tooltip walkthrough, then checklist, then welcome message, so the first
-  thing a new user sees never points at something that isn't live.
+- Publish in this order: event trackers (after the checks in `references/event-tracker.md`, section
+  6), then tooltip walkthrough, then checklist, then welcome message. That way the first thing a new
+  user sees never points at something that isn't live, and no task or rule waits for an event that
+  nothing records.
 - In-app nudges only reach users who come back. Users who leave on day one never see them, so pair
   the stall nudges with an email from your own email tool if you send one.
 - At least three weeks after publishing, run the before and after comparison in
@@ -263,9 +296,10 @@ facts about the product and finding what already exists. If any of them asks you
 ## What this skill doesn't do
 
 - Publish anything, or change content users can see.
-- Create events or labels. The only attribute it can create is the one a welcome survey answer is
-  saved to.
-- Write checklist content: Userflow checklists are authored in the Builder, so this skill creates the
-  shell and the task list to paste in.
+- Create labels, or create an event any other way than with a draft event tracker you approved. The
+  only attribute it can create is the one a welcome survey answer is saved to.
+- Fill in past usage: an event tracker records only from the day you publish it.
+- Change the tasks of a checklist that already exists. Sending tasks replaces the whole list, so
+  changes to a checklist users can see are made in the Builder.
 - Pick tooltip elements from the live product. It uses selectors the customer or a related published
   flow supplies, and marks the rest for the Builder.

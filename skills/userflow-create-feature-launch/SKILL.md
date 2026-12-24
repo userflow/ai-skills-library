@@ -3,7 +3,7 @@ name: userflow-create-feature-launch
 description: Plan and draft the in-app launch of a new feature in Userflow. From a PRD, help article or plain description, it checks live content that mentions the feature, then drafts an announcement whose button starts a walkthrough, a reminder for people who didn't finish, an optional in-context prompt, and a funnel chart from announcement seen to walkthrough completed. All unpublished drafts. Use this whenever someone with the Userflow MCP connected wants to "launch a new feature", "announce a feature with a walkthrough", "drive adoption of a new feature", "set up a feature launch in Userflow", "create the Userflow content for this feature", shares a PRD, spec or help article and asks for the in-app launch, or asks "we shipped X, what should we put in Userflow?". Not for finding under-used existing features (use userflow-create-adoption-nudges) or for a one-off announcement with no walkthrough (use userflow-announcement-creator). Requires the Userflow MCP connector.
 metadata:
   author: userflow
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Launch a new feature in-app
@@ -86,6 +86,9 @@ reminder or the chart. Confirm `announcement_seen`, `flow_started` and `flow_com
 `announcement_seen` is missing (an account that has never shown an announcement), create the
 reminder and chart after the announcement's first publish instead, and say so in the hand-off.
 
+**No adoption event?** Offer a draft event tracker: `references/launch-reference.md` section 7 and
+`references/event-tracker.md`.
+
 ## Step 2: Check live content
 
 Find live content that mentions the feature or what it replaces.
@@ -103,10 +106,10 @@ Find live content that mentions the feature or what it replaces.
    and the visible text a tooltip points at (`selector.text`). A match on a tooltip's target text
    means the tooltip could break if that button is renamed. Read each match in context: a generic
    word ("export", "report") often belongs to a different feature.
-5. The MCP returns no content for checklists, launchers, resource centers, assistants, embeds and
-   sites, so only their names can be searched. Never report them as "no match". List each one under
-   **Check by hand**, since checklists and the resource center are often where the new feature
-   should be mentioned.
+5. Search checklists, resource centers, sites and embeds as
+   `references/checklists-and-resource-centers.md` says. Launchers and assistants return no content,
+   so only their names can be searched. Never report those as "no match". List each one under
+   **Check by hand**.
 6. For each match, note the item, the step, the text, and one of:
    - **Out of date:** describes the old way. Needs an update.
    - **Should mention it:** a natural place to point to the new feature (for example an onboarding
@@ -332,7 +335,7 @@ the only thing that goes there is the click-tracking event name, checked against
 ## Out of scope
 
 - Publishing, unpublishing or editing live content
-- Creating event definitions or labels
+- Creating labels, or events other than with a draft event tracker you approved
 - Adding videos to announcements (the user adds them in the Builder)
 - Reading funnel results (open the chart in Userflow)
 - Email, newsletter or anything outside Userflow

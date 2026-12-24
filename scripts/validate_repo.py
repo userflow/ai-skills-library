@@ -60,6 +60,9 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 # The all-skills zip scripts/build_zips.py adds to each release. Keep the two in sync.
 BUNDLE_ZIP = "userflow-all-ai-skills"
+# Reference files that several skills carry a copy of, because each skill ships
+# as its own zip and can't read another skill's files. The copies must match.
+SHARED_REFERENCES = ("references/event-tracker.md",)
 JUNK_RE = re.compile(r"(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini|__MACOSX)(/|$)")
 # Files whose change reaches installed users and so needs a version bump.
 SHIPPED_PATHS = ("skills/", "assets/", ".claude-plugin/", ".codex-plugin/", ".cursor-plugin/",
@@ -216,6 +219,14 @@ def check_bundles(bundles: dict[str, list[str]], names: list[str]) -> None:
                 fail(f"skills/{playbook}: bundles {n}, which is itself a playbook (bundles can't nest)")
 
 
+def check_shared_references() -> None:
+    for ref in SHARED_REFERENCES:
+        copies = sorted((ROOT / "skills").glob(f"*/{ref}"))
+        if len({p.read_bytes() for p in copies}) > 1:
+            fail(f"{ref}: the copies in {', '.join(p.parts[-3] for p in copies)} differ. "
+                 "Change one, then copy it over the others.")
+
+
 def check_indexes(skill_names: list[str]) -> None:
     index = (ROOT / "README.md").read_text()
     for n in skill_names:
@@ -275,6 +286,7 @@ def main() -> int:
     claude = check_manifests()
     names, bundles = check_skills()
     check_bundles(bundles, names)
+    check_shared_references()
     check_indexes(names)
     check_tracked_files()
     if args.base:

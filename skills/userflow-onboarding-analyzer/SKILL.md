@@ -1,9 +1,9 @@
 ---
 name: userflow-onboarding-analyzer
-description: "Help a Userflow customer decide what a successful new user looks like, find the shortest path from signup to that first win, and track it every week, using product-led growth (PLG) best practices. Reads the customer's own Userflow events and users, proposes a First Strike (first win), Key Usage Indicator, activation criteria and Product Qualified Lead definition with a reason for each, writes a Straight Line report that sorts every step into keep, delay or remove, and after each approval creates two segments, the onboarding charts and a weekly dashboard. Runs a read-only weekly check. Works with little or no event data by saying what to track and what can be measured meanwhile. Use when someone with the Userflow MCP connected wants to 'define activation', 'find our first win', 'set up PLG onboarding', 'why do new users drop off', 'shorten time to value', 'map the path to first value', 'build an onboarding dashboard' or 'run my weekly onboarding check'. Requires the Userflow MCP connector."
+description: "Help a Userflow customer decide what a successful new user looks like, find the shortest path from signup to that first win, and track it every week, using product-led growth (PLG) best practices. Reads the customer's own Userflow events and users, proposes a First Strike (first win), Key Usage Indicator, activation criteria and Product Qualified Lead definition with a reason for each, writes a Straight Line report that sorts every step into keep, delay or remove, and after each approval creates two segments, the onboarding charts and a weekly dashboard. Runs a read-only weekly check. Works with little or no event data: says what to track, offers a draft event tracker, and measures what it can. Use when someone with the Userflow MCP connected wants to 'define activation', 'find our first win', 'set up PLG onboarding', 'why do new users drop off', 'shorten time to value', 'map the path to first value', 'build an onboarding dashboard' or 'run my weekly onboarding check'. Requires the Userflow MCP connector."
 metadata:
   author: userflow
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Onboarding Analyzer
@@ -181,6 +181,18 @@ event is missing, what it stops the skill from measuring, and how to track it
 ([No-code event tracking](https://help.userflow.com/docs/no-code-event-tracking), `userflow.track`
 or the API at https://docs.userflow.com/docs/api), then carry on with what can be measured.
 
+**Offer an event tracker.** When the missing event is a First Strike, Key Usage Indicator, setup
+step or path step that users do by clicking something or reaching a page, read
+`references/event-tracker.md`, do its checks, and offer to draft an event tracker for it. ✋ Create
+one only after a yes to its plan row; a yes at another approval point isn't one. A drafted tracker,
+or an unpublished one that already records the action, changes nothing in this run:
+
+- The event still counts as not tracked. Don't put it in a segment or a chart, and keep any stand-in.
+- Write it in the definitions block as `<event name> (unpublished tracker)`, so the
+  `userflow-onboarding-builder` skill can build with it.
+- In the report, give the tracker's checklist from `references/event-tracker.md` and the dates to
+  run this skill again, counted from the day the tracker is published (see "Newly tracked" below).
+
 **Newly tracked.** Tracking isn't retroactive: a new event only counts what users do from the day it
 was set up. Before using an event, check when it first had activity: `query_usage_metrics` with
 `last_n_days: 90`, `measurement: "unique_users"` and `interval: "week"`, and note the first week with
@@ -233,7 +245,9 @@ mention it to the customer.
 ## What this skill doesn't do
 
 - Publish anything, or edit content that users can see.
-- Create events. It explains how to track a missing event and carries on with what it can measure.
+- Create an event any other way than with a draft event tracker you approved. It explains how to
+  track a missing event and carries on with what it can measure.
+- Fill in past usage: an event tracker records only from the day you publish it.
 - Read funnel chart results. Funnel charts open in Userflow; this skill uses counts for its own
   numbers.
 - Prove that a change caused a result. Before and after comparisons show a difference, not a cause.

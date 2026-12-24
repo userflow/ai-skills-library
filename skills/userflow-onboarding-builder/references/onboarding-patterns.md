@@ -16,8 +16,12 @@ signed-in rule from `SKILL.md` next to it in every start condition. Add the acco
 and the customer chose to reuse it, don't build that item: point the new drafts at it with
 `start_flow` (`other_flow_id` from `list_flows`), and list it in the hand-off as reused.
 
-**If the First Strike isn't tracked yet,** leave every First Strike rule out of the conditions below
-and follow the "No First Strike yet" line in each section. Say in the hand-off which drafts need the
+**An event with an approved tracker counts as tracked** everywhere below: the event exists once its
+draft tracker is saved (`event-tracker.md`), so conditions can use it. It records nothing until the
+tracker is published, so list every draft that uses it in the hand-off as waiting for the tracker.
+
+**If the First Strike isn't tracked and has no approved tracker,** leave every First Strike rule out
+of the conditions below and follow the "No First Strike yet" line in each section. Say in the hand-off which drafts need the
 rule added once the event fires, and give the Builder step: in the start condition, add an Event
 condition for the first win set to users who have not done it. Changing it in the Builder keeps any
 page rule the customer added there.
@@ -113,10 +117,9 @@ Follow the step layout in `flow-building.md` section 2:
 Cover the green steps that happen in the product, in order. Split into separate flows only when the
 steps live on different pages. Never add a step for a yellow or red item.
 
-## 4. Checklist shell and task list
+## 4. Checklist
 
-Checklist content is authored in the Builder, so `create_flow` with `type: "checklist"` creates the
-shell only: name `Onboarding | Getting started`. Pass no `draft`.
+A `checklist` named `Onboarding | Getting started`, created with its tasks in `draft.checklist`.
 
 **Start.** The welcome message's last button starts the checklist, so the two never appear at the
 same moment. Give the checklist its own auto-start only as a fallback for users who close the welcome
@@ -124,24 +127,85 @@ message: `start_frequency: "once"`, the same start condition as the welcome mess
 `throttle_value: 1`, `throttle_unit: "hour"`. If there is no welcome message, use the same start
 condition with no throttle.
 
-Then give the customer a task list to add in the Builder. Format each task as:
+**Tasks.** Show them in the plan first (Step 3 of `SKILL.md`), each as:
 
 - **Task name** (in the user's words, starting with a verb)
 - **Starts:** the walkthrough or page it opens (a reused live walkthrough, by its name, where there
   is one)
 - **Done when:** the tracked event that completes it
 
-Rules for the list:
+Rules for the tasks:
 
-- The first task is already done ("Create your account"), so users start with progress.
+- The first task is already done ("Create your account"), so users start with progress. Its rule is
+  the signup attribute `not_empty`.
 - One task per green step, then the First Strike as the last task. Five tasks at most.
-- The last task is done when the First Strike event fires.
+- A task for a green step starts the walkthrough (`start_flow` with `other_flow_id`). If no
+  walkthrough covers the step, it opens the page instead (`navigate`, with an address the customer
+  gave), or has no action.
+- The First Strike task opens the page where it happens (`navigate`, with an address the customer
+  gave), or has no action.
+- A task is done when its step's event has happened. The last task is done when the First Strike
+  event fires.
+- A green step with no event and no approved tracker is done when the user finishes the walkthrough
+  that covers it. If nothing covers it, use `{"type": "checklist_task_clicked"}` and say in the plan
+  that it ticks when clicked, not when the step is done.
+
+```json
+{
+  "name": "Onboarding | Getting started",
+  "type": "checklist",
+  "theme_id": "<theme id>",
+  "start_frequency": "once",
+  "start_condition": {"predicates": [ ... ]},
+  "throttle_value": 1,
+  "throttle_unit": "hour",
+  "draft": {
+    "checklist": {
+      "launcher_enabled": true,
+      "launcher_text": "Get started",
+      "complete_in_order": false,
+      "initial_session_state": "active",
+      "sections_enabled": false,
+      "auto_dismiss_enabled": false,
+      "tasks": [
+        {
+          "name": "Create your account",
+          "completed_condition": {"predicates": [
+            {"type": "attribute", "fqn": "<signup attribute>", "op": "not_empty"}]}
+        },
+        {
+          "name": "<verb + what the green step gets them>",
+          "text": "<one short line, optional>",
+          "completed_condition": {"predicates": [
+            {"type": "event", "event_name": "<step event>", "time_op": "any",
+             "event_actor": "current_user"}]},
+          "actions": [{"type": "start_flow", "other_flow_id": "<walkthrough id>"}]
+        }
+      ]
+    }
+  }
+}
+```
+
+- The six settings and `tasks` are all required whenever `draft.checklist` is sent. A field that
+  isn't in the `flow-draft-dsl` resource ("Checklist drafts") is rejected.
+- `completed_condition` is required on every task. It takes the predicate format of start
+  conditions, or a single Builder condition such as the two below.
+- Done when the user finishes a walkthrough:
+  `{"type": "flow", "flow_id": "<walkthrough id>", "flow_state": "completed"}`.
+- A task action can't be `go_to_step`, `snooze` or `track_button_event`.
+- `draft.checklist` replaces the whole checklist. To change a task with `update_flow` after creating
+  it, read the checklist with `get_flow_details` and send every task back with its `cvid`. A task
+  left out is deleted, and one sent without its `cvid` is saved as a new task.
 
 **No First Strike yet:** the start condition is the signup attribute rule alone, and the last task
-is done when the user completes the last walkthrough (marked "change to the first win event once it
-is tracked").
+is done when the user completes the last walkthrough (named "change to the first win event once it
+is tracked" in the hand-off).
 
-Tell the customer not to publish the checklist until the tasks are added.
+**If the tool doesn't accept the tasks** (`draft.checklist` is refused as unknown, which happens on
+a connector that hasn't been updated), create the checklist with no `draft` and give the customer
+the task list to add in the Builder, in the three-part format above. Say that it may start with a
+placeholder task to replace, and tell them not to publish the checklist until the tasks are added.
 
 ## 5. Nudges for users who stall
 
@@ -161,7 +225,8 @@ who come back to the product, so say so in the plan, with the number of users st
   14 (two attribute predicates), `not_event` for the first green step, and `not_event` for the First
   Strike.
 - **No First Strike yet:** the same conditions without the First Strike rule. Build only for green
-  steps that are tracked; a step with no event can't be detected, so it gets no nudge.
+  steps that are tracked or have an approved tracker; a step with no event can't be detected, so it
+  gets no nudge.
 - Read the saved condition back and confirm the one-day time rule saved. If it didn't, give the
   customer the Builder step: in the start condition, set the previous step's event to "more than 1 day
   ago".
