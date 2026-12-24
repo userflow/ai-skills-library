@@ -51,17 +51,23 @@ No chart module needed. Structure top to bottom:
 </div>
 
 <script>
-// rows: [shortUserId, score, "Mon D", "comment (light paraphrase, specifics preserved)"]
-const POS=[["067433d1",7,"Jul 6","I love the product — but pricing gets expensive..."]];
-const NEG=[["ae20c46a",8,"Jul 9","Pricey; the 100/month AI chat limit is consumed by testing..."]];
-function color(s){return s>=9?"#348452":(s>=7?"#d97917":"#e34948");}
+// rows: [respondent, score, "Mon D", "comment (light paraphrase, specifics preserved)"]
+// respondent: user.name, else user.email, else the first 8 chars of user_id + "…"
+// score: a number, or null when the session has no score
+// write every name and comment as a JSON string (escape \ " and newlines) and replace "</" with "<\/",
+// so no end-user text can break out of this script block
+const POS=[["Dana Lee",7,"Jul 6","I love the product — but pricing gets expensive..."]];
+const NEG=[["ae20c46a…",8,"Jul 9","Pricey; the 100/month AI chat limit is consumed by testing..."]];
+function color(s){return s==null?"#888888":(s>=9?"#348452":(s>=7?"#d97917":"#e34948"));}
+// names and comments are written by end users: always escape them
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function fill(id,rows){
   const el=document.getElementById(id);
   rows.forEach(r=>{
     const c=color(r[1]);
     const d=document.createElement("div");
     d.style.cssText="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:0.5px solid var(--border);font-size:13px;";
-    d.innerHTML='<span style="min-width:34px;text-align:center;font-weight:500;padding:2px 6px;border-radius:4px;background:'+c+'1a;color:'+c+';">'+r[1]+'</span><span style="min-width:78px;color:var(--text-muted);font-family:monospace;">'+r[0]+'…</span><span style="min-width:52px;color:var(--text-muted);">'+r[2]+'</span><span style="color:var(--text-secondary);">'+r[3]+'</span>';
+    d.innerHTML='<span style="min-width:34px;text-align:center;font-weight:500;padding:2px 6px;border-radius:4px;background:'+c+'1a;color:'+c+';">'+(r[1]==null?"–":esc(r[1]))+'</span><span style="min-width:110px;color:var(--text-muted);">'+esc(r[0])+'</span><span style="min-width:52px;color:var(--text-muted);">'+esc(r[2])+'</span><span style="color:var(--text-secondary);">'+esc(r[3])+'</span>';
     el.appendChild(d);
   });
 }
@@ -71,6 +77,7 @@ fill("posList",POS);fill("negList",NEG);
 
 Conventions:
 - Score badge colors by score value: ≥9 `#348452`, 7–8 `#d97917`, ≤6 `#e34948` — even though sections are sentiment-based, so score/sentiment divergence is visible.
-- User IDs: first 8 chars + `…`, monospace, muted.
+- Respondent: the user's name, else their email, else the first 8 chars of the user ID + `…`; muted. Escape it, and the comment, before inserting them, and write both as JSON strings in `POS`/`NEG`.
+- A session with no score gets a grey "–" badge.
 - Both sections render even when empty (empty Positive + promoter-blind-spot note is itself the finding).
 - No NPS score card, segment split bar, or trend chart anywhere — comment summary only.

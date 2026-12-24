@@ -76,7 +76,9 @@ Also agree on:
 not tracked in this environment, or not tracked. For each one that isn't tracked, read
 `references/event-tracker.md`, do its checks, then offer to draft an event tracker. ✋ Create one only
 after a yes to its plan row. It's an unpublished draft with no past data, so leave the feature out of
-this ranking. If no feature is tracked, stop after the offers: there's nothing to rank.
+this run's ranking, nudges and funnels, and say to run this skill again about 30 days after it's
+published: a nudge drafted sooner would reach people who already use the feature. If no feature is
+tracked, stop after the offers: there's nothing to rank.
 
 **Leave out Userflow's own events.** The event list mixes the customer's product events with events
 Userflow generates itself (flow, checklist, announcement, launcher, resource center, Adoption Agent

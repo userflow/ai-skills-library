@@ -10,6 +10,7 @@ Read this before the first `create_flow` call. For the full schema, `read_resour
 4. Element targeting (selectors)
 5. Start conditions
 6. Checking a draft
+7. Improving a copy of a live walkthrough
 
 ## 1. Settings
 
@@ -34,7 +35,8 @@ Read this before the first `create_flow` call. For the full schema, `read_resour
   launcher, a resource center or a link, and can't have a start condition.
 - `throttle_value` and `throttle_unit` together set the minimum gap since the user's last activity in
   any flow. One without the other does nothing.
-- A checklist (`type: "checklist"`) is created without `draft`: its tasks are added in the Builder.
+- A checklist (`type: "checklist"`) takes its settings and tasks in `draft.checklist`. See
+  `onboarding-patterns.md`, section 4.
 - Never publish. `create_flow` saves a draft and returns its ID and a `builder_url`. Keep the ID: the
   welcome message and the nudges need it for their `start_flow` buttons.
 
@@ -167,6 +169,8 @@ Call `get_flow_details` with `include_steps: true` and confirm:
   to;
 - every tooltip has `backdrop_mode`, and every manual selector has `minor_version: 2`;
 - every `start_flow` action holds the `other_flow_id` of an existing flow.
+- the checklist has every task, each with its `completed_condition` and, where it starts something,
+  its action (a condition sent as predicates reads back as a clause of conditions; that's expected).
 
 `app_url` isn't returned by `get_flow_details`, so it can't be checked here; the preview in the
 hand-off covers it. `update_flow` gives steps, buttons and actions new `id`s even when you send the
@@ -175,3 +179,35 @@ old ones; the `cross_version_id`s and `cvid`s stay the same, and they're what li
 If a save fails, read the error, fix the draft and retry once. Common errors: `p` instead of
 `paragraph`, a button with a `type` instead of `actions`, a `go_to_step` that points at a step you
 didn't send, `top` or `bottom` as a tooltip placement.
+
+## 7. Improving a copy of a live walkthrough
+
+When the customer chose "improve as a separate draft" for a walkthrough that is already live:
+
+1. `duplicate_flow` with the walkthrough's id as `source_flow_id` and a `name` that follows this
+   skill's naming and ends in `(improved)`. It copies the **draft** into a new unpublished flow and
+   never touches the original. If the original's `draft_dirty` is true, tell the customer the copy
+   starts from the unpublished draft, not from what users see today.
+2. `get_flow_details` on the copy with `include_steps: true`. It returns every step, and the
+   `edited_at` that `update_flow` needs as `expected_edited_at`.
+3. Look at each step's `selector`. One with `"type": "auto"` was recorded in the Builder, and
+   `update_flow` refuses it (`interactive_selector_required`) even when it is sent back unchanged.
+   - **Any step has an `auto` selector:** don't send `steps` at all. An `update_flow` without
+     `draft.steps` keeps every step and its recorded target. Change the settings (step 4) and list
+     the step changes the plan asks for (new text, added or removed steps) in the hand-off, for the
+     customer to make in the Builder. Never swap a recorded target for a manual selector to get
+     the write through.
+   - **No step has one:** send the **whole** step list. `steps` is a full replacement, so a step
+     you leave out is deleted. Send each step back as it was returned, with its `cross_version_id`
+     and its manual selector, and change only what the plan says. A new or changed selector has to
+     be manual (section 4).
+4. The copy carries the original's settings. Set the start condition and frequency the plan says
+   (section 5), so the copy and the original can't both start for the same users. A
+   `start_condition` you send replaces the whole condition, so a rule you don't send again is
+   removed. If the original's start condition holds a rule this skill doesn't write (a page rule,
+   for example), leave the start condition alone and put the change in the hand-off.
+5. Check the copy as in section 6, and say in the hand-off that the original must be unpublished
+   when the copy goes live. The customer does both.
+
+If `duplicate_flow` isn't available (a connector that hasn't been updated), build a new draft
+instead and tell the customer the recorded element targets couldn't be carried over.

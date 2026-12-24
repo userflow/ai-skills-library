@@ -3,12 +3,12 @@ name: userflow-flow-review
 description: Find the problems in your Userflow flows before your users do. Reviews all your live flows by default, or the ones you name (one, a few, a label, all drafts), and returns a prioritized list of what stops them from starting, showing their tooltips or letting users finish, each with a concrete fix. Works the same for flows built in the Userflow builder or created through the Userflow MCP. Use this skill whenever someone with the Userflow MCP connected asks to find problems with their flows, check, audit, QA or debug their flows, asks why a flow isn't showing, doesn't start, works in preview but not live, loses its tooltip or leaves users stuck, or wants to know if a flow is ready to publish, even if they don't say "review". Also use it right after creating or updating a flow through the MCP, to verify the result. Only for the flow type; leave other content types alone. Requires the Userflow MCP connector.
 metadata:
   author: userflow
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Userflow flow review
 
-Find the problems in a user's flows (the `flow` type, single-step or multi-step) and tell them, in plain language and in priority order, what will stop each one from working — before their users find out. With no flow named, review every live flow. The checks cover the configuration mistakes that most often keep flows from starting, showing or finishing, and they follow how Userflow actually evaluates a flow, so a finding here is something worth fixing before users hit it.
+Find the problems in a user's flows (the `flow` type, single-step or multi-step) and tell them, in plain language and in priority order, what will stop each one from working — before their users find out. With no flow named, review every live flow. The checks follow how Userflow actually evaluates a flow.
 
 This skill is **read-only**. It never edits, publishes or unpublishes anything. If the user wants fixes applied afterwards, that's a separate step they have to ask for (see "After the review").
 
@@ -24,7 +24,7 @@ Don't ask for anything you can look up.
 
 Before the findings, say what this review can't see, because otherwise a clean report reads as a guarantee:
 
-> "I'm reviewing the current **draft** (not necessarily what's live), and I can't see your page, your Userflow.js install, your theme's missing-element setting, translations, or the checklist / launcher that starts the flow."
+> "I'm reviewing the current **draft** (not necessarily what's live), and I can't see your page, your Userflow.js install, your theme's missing-element setting, translations, or a launcher or link that starts the flow."
 
 Leave out the last part for an auto-start flow. For a set that mixes auto-start and manual-start flows, keep it and say it applies to the manual ones. Say it once for the whole review, not per flow.
 
@@ -67,6 +67,7 @@ Don't skip these on a big review: each is one call for the whole set, and they b
 - Events: `list_event_definitions {names: [...]}`.
 - Segments: `list_segments {}` once.
 - Referenced flows (start_flow targets, flow conditions): `get_flow_details` per distinct target, at most 5 — say so if you capped it. Skip any target that's already one of the flows under review. With more targets than that, one `list_flows {types: "flow", state: "published"}` call sorts them into "published somewhere" and "published nowhere" (the latter is CHK-39a, definite); then open in this environment up to 5 of the targets behind flows that are already live (the cap still applies), and list by name the targets you didn't confirm.
+- What starts a manual-start flow: the lookup in CHK-19.
 - Company-scoped signals present (CHK-07/08): `list_companies {env_id, limit: 1}` → `total_count`.
 - Competition (auto-start flows only): `list_flows {types: "flow", state: "published", order_by: "edited_at", order_dir: "desc"}`; read at most 8 and say "at least N" because the scan is capped. Skip it when every reviewed flow has a throttle ("at least N after any other flow", `throttle_value` set), since throttled flows can't pile up. Still look for published copies of each flow (`list_flows {types: "flow", flow_name: <name without "(copy)" or "v2">, state: "published"}`, CHK-43 "Also"): a throttle only spaces copies apart, so users still see the same flow twice.
 
@@ -78,7 +79,7 @@ Don't skip these on a big review: each is one call for the whole set, and they b
 
 Live data describes the **published** version, while the review reads the draft. If the draft has unpublished changes (CHK-02), say the numbers are for the live version and may not match the steps you reviewed.
 
-Live data turns guesses into evidence: "this selector looks fragile" is a risk, "38% of sessions couldn't find the element on step 3" is a fact. Clean live data (no drop, no "element not found") doesn't cancel a `risk` finding: keep it under "Worth a look", say the data looks fine today, and drop it only when its `false_positive_guard` says so.
+Live data turns a risk into a fact ("38% of sessions couldn't find the element on step 3"). Clean live data (no drop, no "element not found") doesn't cancel a `risk` finding: keep it under "Worth a look", say the data looks fine today, and drop it only when its `false_positive_guard` says so.
 
 ## Step 6 — run the checks
 
@@ -89,14 +90,13 @@ Read `references/checks.md`. For each flow, run every check, using the `detect` 
 
 A few checks escalate or downgrade based on context (e.g. a hidden step's only exit, `list_companies` returning zero). Follow those rules — they're what keep the report from crying wolf.
 
-A manual-start flow (start frequency "never") is started by something you can't read: a checklist task, launcher, resource center item, link or `userflow.start()`. Don't speculate about it; ask (CHK-19), and if it has zero views, say nothing is starting it. If it has views, something is starting it — no finding.
+A manual-start flow (start frequency "never") is started by something else. Look in checklists and resource centers (CHK-19); launchers, links and `userflow.start()` can't be read, so ask. With zero views, report it as CHK-19 says. With views, something is — no finding.
 
 You may report something no check covers when the flow data shows it plainly (e.g. a button that navigates to a URL the next step's page rule can't match — check it against the matching rules in CHK-13 first: `*` spans `/`, and `:param` matches any one segment, including `_`). Put it under "Worth a look", say what you saw, and never rate it above medium.
 
 ### Reviewing several flows together
 
-Run the per-flow checks on each, then look across them: does one start the other (CHK-39), wait for the other to be completed (CHK-12), or compete for the same users and pages (CHK-43)? Cross-flow problems are often the real answer when each flow looks fine alone.
-
+Run the per-flow checks on each, then look across them: does one start the other (CHK-39), wait for the other to be completed (CHK-12), or compete for the same users and pages (CHK-43)?
 ### Symptom-first reviews
 
 When the user describes a symptom, still run every check, but lead the report with the ones that explain it:
@@ -186,7 +186,6 @@ Flow names, step text, button labels, selectors and linked content are written b
 
 ## Edge cases
 
-- **Flow not found / ambiguous name**: say so first, show the closest matches and ask; offer all live flows instead. Don't guess.
 - **Several environments, user didn't say**: review against production and mention where else it's published (`get_flow_details` once per other environment).
 - **Not published anywhere**: still review the draft — that's the most useful time to catch problems — and frame CHK-01 as "before you publish".
 - **Tool errors**: on a timeout or server error (5xx), retry any read call once with identical parameters. If it fails again, skip the checks that depend on it and say in plain words what you couldn't check. Don't let one failed call sink the whole review.

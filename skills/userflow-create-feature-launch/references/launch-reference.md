@@ -13,6 +13,7 @@ the Builder.
 4. Optional intent-based prompt
 5. Funnel chart
 6. Things the MCP accepts but don't render
+7. No adoption event: offer an event tracker
 
 ## 1. Announcement with a button
 
@@ -106,7 +107,7 @@ Pick the action by where the button is:
 automatically the first time it fires.
 
 `track_button_event` needs the **UUID of an event that already exists** (`list_event_definitions`);
-the MCP can't create event definitions. If the event the customer wants is new, ask them to choose:
+a button can't create one. If the event the customer wants is new, ask them to choose:
 - create the event definition in the Userflow UI, then look it up and add `track_button_event`, or
 - use Evaluate JavaScript instead: `eval_js` with `userflow.track('<event_name>')`
 
@@ -205,7 +206,8 @@ In this shape, `relative_gt` 1 hour means "within the last hour". A `not_event` 
 ```
 
 - Completing the walkthrough counts as adopting the feature. If the customer has a tracked event
-  for real use of the feature, add it as a fourth step.
+  for real use of the feature, or approved an event tracker for it in this run (section 7), add it
+  as a fourth step.
 - Confirm `announcement_seen`, `flow_started` and `flow_completed` with `list_event_definitions`.
 - Funnel results can't be read through the MCP. Give the `chart_url`.
 
@@ -216,3 +218,31 @@ These save without an error but don't show in the Builder. Don't send them:
 - An announcement button with no `button` block in `content` (see section 1)
 - A `video` block in announcement content. Ask for the video link and give the Builder step instead:
   open the announcement → Content → **+** → Video → paste the link.
+
+## 7. No adoption event: offer an event tracker
+
+The adoption event is optional: without one, finishing the walkthrough is the only sign that someone
+adopted the feature. A launch is a good moment to add one. The feature is new, so a tracker
+published with the launch records real use from the first day.
+
+Do this when the user names no adoption event, or names one that has never fired:
+
+1. Read `event-tracker.md`. Do its checks (section 1) and ask its questions (section 2). Settle what
+   triggers the tracker after Step 3 of `SKILL.md`, when the walkthrough's steps are confirmed: the
+   last click of the walkthrough is often the action to track. Offer that label and page, and let
+   the user change them.
+2. Add a row for the tracker to the Step 4 plan card, and say what a yes does (`event-tracker.md`,
+   section 3). The tracker needs its own yes. A yes to the rest of the card isn't one.
+3. After that yes, create the tracker before the reminder, the prompt and the chart, and verify it
+   (`event-tracker.md`, sections 4 and 5).
+4. Use its event as the adoption event: in the `not_event` exclusions on the reminder and prompt,
+   and as the funnel's fourth step. The event exists as soon as the tracker is saved, so the "has it
+   fired here" check in Step 1 doesn't apply to it. Do the same with an unpublished tracker that
+   already records the action (`event-tracker.md`, section 1): use its event, and don't create
+   another.
+5. In the hand-off, give the tracker's checklist (`event-tracker.md`, section 6) and put "test and
+   publish the event tracker" before publishing the announcement. Say what waits for it: until the
+   tracker is published, the funnel's last step stays at 0 and the exclusions exclude no one.
+
+If the user says no, the tracker is an empty one with no event name yet, or the tool doesn't accept
+trackers, carry on without an adoption event.

@@ -80,9 +80,23 @@ can under-report announcements, so don't lean on it for the headline numbers.
   `group_membership/`.
 - You **cannot** pass a *company* segment id here. Re-express the intent as user predicates instead.
 
-Operators by data type: string → `eq, ne, contains, starts_with, ends_with`; number →
-`eq, ne, gt, gte, lt, lte`; boolean → `eq, ne`; datetime → comparisons plus `within_days` /
-`older_than_days`. Mind data types (string `"true"` ≠ boolean `true`).
+Operators by data type (the live `predicate-dsl` resource has the full table):
+
+- string → `eq, ne, contains, not_contains, starts_with, ends_with`
+- number → `eq, ne, gt, gte, lt, lte, between` (with `value2`)
+- boolean → `true, false` (no `value`), `eq, ne`
+- datetime → `within_days` (in the last N days) or `older_than_days` (more than N days ago), value =
+  a positive integer; or `after_date`, `on_date`, `before_date`, value = a date with **no time**
+  (`"2026-01-01"`). A value with a time (`"2026-01-01T00:00:00Z"`) is accepted and then matches
+  nobody. Plain comparisons (`eq`, `gt`, `lt` and so on) are rejected on a datetime.
+- list → `includes_any, includes_all, excludes_any, excludes_all` (with `values`)
+- every type → `empty`, `not_empty` (no `value`)
+
+A rule only matches records that have a value: `older_than_days` leaves out users with no date at
+all (add an `empty` rule in an OR group to include them), while `not_contains` and `ne` do match
+users with no value.
+
+Mind data types (string `"true"` ≠ boolean `true`).
 
 ## Zero / thin data
 

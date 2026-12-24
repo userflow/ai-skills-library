@@ -48,9 +48,9 @@ Create content in your Userflow account after you confirm.
 | [userflow-announcement-creator](skills/userflow-announcement-creator/SKILL.md) | Drafts an in-app announcement from a summary, doc or ticket. |
 | [userflow-banner-creator](skills/userflow-banner-creator/SKILL.md) | Drafts an in-app banner from a summary, doc or ticket. |
 | [userflow-create-adoption-nudges](skills/userflow-create-adoption-nudges/SKILL.md) | Finds under-used features and drafts unpublished nudges, walkthroughs and funnel charts, plus event trackers for features that aren't tracked yet. |
-| [userflow-create-feature-launch](skills/userflow-create-feature-launch/SKILL.md) | Drafts the in-app launch of a new feature: announcement, walkthrough, reminder and funnel chart, plus a check of live content. |
+| [userflow-create-feature-launch](skills/userflow-create-feature-launch/SKILL.md) | Drafts the in-app launch of a new feature: announcement, walkthrough, reminder and funnel chart, plus a check of live content (flows, checklists and resource centers) and an event tracker if the feature isn't tracked yet. |
 | [userflow-create-reactive-flows](skills/userflow-create-reactive-flows/SKILL.md) | Turns repeated questions into unpublished link-started walkthroughs. |
-| [userflow-onboarding-builder](skills/userflow-onboarding-builder/SKILL.md) | Drafts the in-app onboarding that gets new users to their first win: a welcome message and survey, tooltip walkthroughs, a checklist shell and a few nudges, all unpublished. Works best after userflow-onboarding-analyzer. |
+| [userflow-onboarding-builder](skills/userflow-onboarding-builder/SKILL.md) | Drafts the in-app onboarding that gets new users to their first win: a welcome message and survey, tooltip walkthroughs, a checklist with its tasks and a few nudges, all unpublished, plus event trackers for steps that aren't tracked yet. Works best after userflow-onboarding-analyzer. |
 | [userflow-segment-creator](skills/userflow-segment-creator/SKILL.md) | Builds a segment from a plain-language audience description. |
 
 ### Skills that audit, then change
@@ -60,7 +60,7 @@ Read your Userflow account and any connected tools, show a plan, and write only 
 | Skill | What it does |
 |---|---|
 | [userflow-knowledge-loop](skills/userflow-knowledge-loop/SKILL.md) | Audits your help center from Adoption Agent and support questions, team-chat threads marked for the KB, and recent product changes, sends drafted articles for approval in your messaging tool, and publishes only what your reviewer approves to whatever help center tool you use (or hands them off to paste). Also drafts personal follow-ups, tracked as tasks, for users the Adoption Agent couldn't answer. |
-| [userflow-onboarding-analyzer](skills/userflow-onboarding-analyzer/SKILL.md) | Defines what a successful new user looks like, finds the shortest path from signup to the first win, and sets up a weekly onboarding dashboard and check. Creates segments and charts only after you approve. |
+| [userflow-onboarding-analyzer](skills/userflow-onboarding-analyzer/SKILL.md) | Defines what a successful new user looks like, finds the shortest path from signup to the first win, and sets up a weekly onboarding dashboard and check. Creates segments, charts and event trackers for missing events only after you approve. |
 | [userflow-optimize-autostart](skills/userflow-optimize-autostart/SKILL.md) | Audits auto-starting flows, checklists, banners and popup announcements, then applies the fixes you approve as unpublished drafts. |
 | [userflow-optimize-labels](skills/userflow-optimize-labels/SKILL.md) | Builds a label taxonomy if needed, labels published content after you approve, and shows what is live. |
 

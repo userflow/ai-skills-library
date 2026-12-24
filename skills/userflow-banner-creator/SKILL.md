@@ -3,7 +3,7 @@ name: userflow-banner-creator
 description: Create an in-app banner in Userflow through a guided, conversational flow — gather context (a short summary, OR a linked doc/ticket via a connected MCP or Cowork, OR pasted content), draft and refine short banner copy with the user, add an optional CTA button, set placement (top or bottom of page, or hand off element-anchored placement to the Builder) and behavior (sticky, overlay, animate), optionally target specific users, surface priority only when other live banners exist, show a confirmation card, create the unpublished draft via the Userflow MCP, hand back the Builder link, and offer to publish. Use this whenever a user with the Userflow MCP connected wants to "create a banner", "add an in-app banner", "show a banner about X", "announce a maintenance window / promo / update as a banner", "put a bar at the top of the app", or turn a note / ticket / doc into a Userflow banner. Requires the Userflow MCP connector.
 metadata:
   author: userflow
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Userflow Banner Creator
@@ -100,7 +100,8 @@ English** for a ✋ nod. See `references/mcp-reference.md` → *Targeting*. If e
 `filter_condition` unset.
 
 **Priority — only if other live banners exist.** Check `list_flows` (`types: "banner"`,
-`state: "published"`, the chosen `env_id`). Only if that returns one or more, raise priority: at any
+`state: "published"`) and keep the ones live in the chosen environment (`get_flow_details` with the
+`env_id` shows a `flow_envs` entry with a `published_version_id`). Only if that leaves one or more, raise priority: at any
 moment a user sees just one banner, and the highest-priority eligible one wins. Ask whether this banner
 should take precedence over the existing one(s), set `priority` (1–5) accordingly, and note the final
 ordering is visible in the Builder. If there are no other live banners, don't bring priority up at all.
@@ -112,6 +113,7 @@ ordering is visible in the Builder. If there are no other live banners, don't br
 ✋ Show a **readable confirmation card** (never raw predicate/draft JSON) and get a clear go-ahead. Use
 `visualize:show_widget` for a compact card if available; otherwise a clean text table. Include:
 
+- **Name** — the banner's internal name in Userflow (suggest one from the copy; the customer can change it)
 - **Copy** and the **button** (label + what it does), if any
 - **Placement** in plain words ("Top of page", or "Anchored — finish in Builder")
 - **Behavior** — sticky / overlay / animate as on or off
@@ -126,8 +128,9 @@ Then: "Ready for me to create this banner as a draft?" — wait for the yes.
 ## Phase 6 — Create the draft
 
 On confirmation, call `create_flow` with `type: "banner"` and the `draft.banner` payload (content as a
-**rich2** document, buttons, `embed_mode`, `sticky`, `overlay`, `animate`, layout), plus
-`filter_condition` if targeted and `priority` if it came up. See `references/mcp-reference.md` →
+**rich2** document, buttons, `embed_mode`, `sticky`, `overlay`, `animate`, layout), the `name` from the
+card, `draft.close_disabled` when dismissing is turned off, plus `filter_condition` if targeted and
+`priority` if it came up. See `references/mcp-reference.md` →
 *Creating the banner* for the exact shape.
 
 `create_flow` returns a **Builder URL**. Give it to the user:
@@ -146,7 +149,7 @@ publishing.
 > "Want me to publish it now, or review in the Builder first?"
 
 If publish, call `set_flow_publication` (`action: "publish"`) — a **two-step confirm**: first call
-without `confirm`, then again with `confirm: true`, passing the chosen `env_id`. See
+without `confirm`, then again with `confirm: true` and `expected_edited_at`, passing the chosen `env_id`. See
 `references/mcp-reference.md` → *Publishing*.
 
 ---
