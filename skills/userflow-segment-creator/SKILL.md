@@ -3,7 +3,7 @@ name: userflow-segment-creator
 description: Create a condition (filter-based) segment in Userflow through a guided, conversational flow — pick user vs. company, describe the audience in plain language, translate it into real attribute/event predicates (looked up, never invented), show the conditions in a simple inline card for confirmation, name it, and create it via the Userflow MCP. Use this whenever a user with the Userflow MCP connected wants to "create a segment", "build an audience", "make a user/company segment", "segment users who…", "define a group of users/companies by conditions", or filter their audience by attributes or behavior. Requires the Userflow MCP connector. Note — the MCP only creates condition segments; manual/list (CSV-uploaded) segments are not supported and must be imported from the Userflow dashboard.
 metadata:
   author: userflow
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Userflow Segment Creator
@@ -95,8 +95,10 @@ Iterate until they're happy. Small edits are cheap — re-render the card each t
 
 **Optional match preview.** Offering a rough count helps them trust the filter. If they want it, run a
 read-only `list_users` (or `list_companies`) with the same predicates in their chosen environment
-(default Production) and report the approximate number of matches. Keep it optional and non-blocking —
-skip it if they'd rather just proceed.
+(default Production) and report the approximate number of matches (`total_count`; `limit: 1` is
+enough). If the count is 0 or far from what they expect, run each rule on its own to find the one that
+matches nobody, and fix it before creating anything. Keep it optional and non-blocking — skip it if
+they'd rather just proceed.
 
 ---
 

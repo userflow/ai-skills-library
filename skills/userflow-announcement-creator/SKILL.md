@@ -3,7 +3,7 @@ name: userflow-announcement-creator
 description: Create an in-app announcement in Userflow through a guided, conversational flow — gather context (a short summary, OR a linked doc/ticket via a connected MCP or Cowork, OR pasted content), draft and refine the copy with the user, set the notification level (silent / badge / boosted → pop-out, modal, or notification), optionally target specific users, show a confirmation card, create the unpublished draft via the Userflow MCP, hand back the Builder link, and offer to publish. Use this whenever a user with the Userflow MCP connected wants to "create an announcement", "announce a feature / update / release / fix", "post an in-app announcement", "draft an announcement", "let users know about X in Userflow", or turn a release note / changelog entry / Jira ticket / Notion doc into a Userflow announcement. For a full feature launch with a walkthrough, reminder and funnel chart, use userflow-create-feature-launch instead. Requires the Userflow MCP connector.
 metadata:
   author: userflow
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Userflow Announcement Creator
@@ -157,7 +157,9 @@ On confirmation, create the announcement with `create_flow`:
 - `type`: `"announcement"`
 - `draft.announcement`: `{ title, content (rich2), level }`
 - `filter_condition`: only if the user targeted an audience
-- `env_id`: the resolved environment
+
+`create_flow` takes no `env_id`: the draft belongs to the whole account, and the environment is
+chosen when publishing.
 
 See `references/mcp-reference.md` → *Creating the announcement* for the exact JSON shape and a
 copy-ready template. The body must be a **rich2** document, not an HTML string.
@@ -176,7 +178,7 @@ copy-ready template. The body must be a **rich2** document, not an HTML string.
 
 If they say publish, call `set_flow_publication` with `action: "publish"`. It uses a **two-step
 confirm**: the first call (without `confirm: true`) returns a confirmation payload; call again with
-`confirm: true` to apply. Pass the same `env_id`. See `references/mcp-reference.md` → *Publishing*.
+`confirm: true` and `expected_edited_at` to apply. Pass the same `env_id`. See `references/mcp-reference.md` → *Publishing*.
 
 If a Resource Center wasn't published (from Phase 3c), gently remind them once here that the
 announcement may not display until that's set up.
